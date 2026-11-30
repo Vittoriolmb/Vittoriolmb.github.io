@@ -308,7 +308,17 @@ function addInnSagaDecor() {
     const scene = document.createElement('div');
     scene.className = 'innsaga-scene';
     scene.setAttribute('aria-hidden', 'true');
-    for (const className of ['innsaga-hanger', 'innsaga-pot', 'innsaga-bubble innsaga-bubble-first', 'innsaga-bubble innsaga-bubble-second']) {
+    for (const className of [
+      'innsaga-back-flame innsaga-back-flame-left',
+      'innsaga-back-flame innsaga-back-flame-low',
+      'innsaga-back-flame innsaga-back-flame-right',
+      'innsaga-pot innsaga-pot-large',
+      'innsaga-pot innsaga-pot-small',
+      'innsaga-plates',
+      'innsaga-bowl',
+      'innsaga-bubble innsaga-bubble-first',
+      'innsaga-bubble innsaga-bubble-second',
+    ]) {
       const shape = document.createElement('span');
       shape.className = className;
       scene.append(shape);

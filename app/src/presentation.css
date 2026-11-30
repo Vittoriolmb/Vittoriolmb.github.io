@@ -572,41 +572,64 @@ body:has(.arena-sea, .fantome-city, .innsaga-scene) { overflow-x: clip; }
 
 /* InnSaga uses the shared clear-center hero mask; the fire is tied to the video. */
 .innsaga-scene { --inn-ink: color-mix(in srgb, var(--accent) 41%, var(--background)); }
-.innsaga-hanger {
+.innsaga-back-flame {
   position: absolute;
-  top: 16%;
-  left: 3%;
-  width: 15%;
-  height: 67%;
-  background: var(--inn-ink);
-  clip-path: polygon(evenodd,
-    0 7%, 12% 7%, 12% 0, 25% 0, 25% 7%, 100% 7%, 100% 16%,
-    60% 16%, 25% 37%, 25% 100%, 12% 100%, 12% 16%, 0 16%, 0 7%,
-    25% 16%, 45% 16%, 25% 28%, 25% 16%);
+  width: 10%;
+  height: 34%;
+  background: var(--accent);
+  opacity: .13;
+  clip-path: polygon(8% 100%, 4% 80%, 10% 62%, 27% 44%, 34% 26%, 28% 7%, 44% 17%,
+    56% 37%, 54% 54%, 49% 66%, 61% 76%, 67% 63%, 80% 47%, 77% 65%, 88% 81%, 99% 100%);
 }
+.innsaga-back-flame-left { top: 4%; left: -2%; width: 12%; height: 43%; }
+.innsaga-back-flame-low { top: 54%; left: 18%; width: 8%; height: 27%; transform: scaleX(-1); }
+.innsaga-back-flame-right { top: 48%; right: 0; width: 11%; height: 39%; transform: scaleX(-1); }
 .innsaga-pot {
   position: absolute;
-  top: 43%;
-  left: 12%;
-  width: 10%;
-  height: 17%;
   background: var(--inn-ink);
-  border-radius: 12% 12% 45% 45% / 10% 10% 82% 82%;
+  border-radius: 12% 12% 44% 44% / 10% 10% 85% 85%;
 }
 .innsaga-pot::before {
   content: "";
   position: absolute;
-  inset: -65% 10% 70%;
-  border: clamp(2px, .34vw, 5px) solid var(--inn-ink);
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  inset: -42% -6% 87%;
+  background: var(--inn-ink);
+  clip-path: polygon(0 100%, 0 74%, 41% 31%, 43% 0, 57% 0, 59% 31%, 100% 74%, 100% 100%);
 }
 .innsaga-pot::after {
   content: "";
   position: absolute;
-  left: 48%;
-  bottom: 160%;
-  width: clamp(2px, .33vw, 5px);
-  height: 63%;
+  inset: 12% -12% auto;
+  height: 22%;
+  border-radius: .2rem;
+  background: linear-gradient(to right, var(--inn-ink) 0 12%, transparent 12% 88%, var(--inn-ink) 88%);
+}
+.innsaga-pot-large { top: 28%; left: 6%; width: 12%; height: 19%; }
+.innsaga-pot-small { top: 50%; left: 2%; width: 8%; height: 14%; }
+.innsaga-plates {
+  position: absolute;
+  top: 49%;
+  left: 13%;
+  width: 12%;
+  height: 13%;
+  border-radius: 50% / 30%;
+  background: repeating-linear-gradient(to bottom, var(--inn-ink) 0 24%, transparent 24% 31%);
+}
+.innsaga-bowl {
+  position: absolute;
+  top: 63%;
+  left: 10%;
+  width: 9%;
+  height: 12%;
+  border-radius: 0 0 48% 48% / 0 0 90% 90%;
+  background: var(--inn-ink);
+}
+.innsaga-bowl::before {
+  content: "";
+  position: absolute;
+  inset: -10% -4% auto;
+  height: 18%;
+  border-radius: 50%;
   background: var(--inn-ink);
 }
 .innsaga-bubble {
