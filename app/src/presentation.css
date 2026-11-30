@@ -47,3 +47,54 @@ h1, h2, h3, .brand {
 .map-viewer button { display: block; margin: 0 0 .65rem auto; padding: .35rem .6rem; }
 .map-viewer img { display: block; width: 100%; max-height: 76dvh; object-fit: contain; }
 .map-viewer p { margin: .55rem 0 0; color: var(--muted); text-align: center; }
+
+/* Isometric drafting grid, kept faint behind the introduction. */
+.home-intro {
+  position: relative;
+  isolation: isolate;
+}
+.home-intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(30deg, transparent 0 21px, rgb(255 140 66 / .19) 21px 22px),
+    repeating-linear-gradient(-30deg, transparent 0 21px, rgb(255 140 66 / .19) 21px 22px);
+  mask-image: radial-gradient(ellipse 72% 90% at 37% 35%, #000 5%, transparent 78%);
+}
+
+.card-featured:has(> a[href$="/isometric-tactical-rpg-arena"]),
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) {
+  --project-light: #776cf0;
+  --project-tint: #211c3b;
+}
+.card-featured:has(> a[href$="/le-fantome-decleau"]),
+.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) {
+  --project-light: #78cdd7;
+  --project-tint: #12292f;
+}
+.card-featured:has(> a[href$="/isometric-tactical-rpg-arena"]),
+.card-featured:has(> a[href$="/le-fantome-decleau"]) {
+  background: radial-gradient(ellipse at 50% 0, var(--project-tint), var(--surface) 76%);
+}
+.card-featured > a > img {
+  background: var(--project-tint, var(--background));
+}
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-featured-image,
+.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .trailer iframe {
+  box-shadow: 0 0 2.5rem color-mix(in srgb, var(--project-light) 26%, transparent);
+  border-color: color-mix(in srgb, var(--project-light) 46%, var(--border));
+}
+.card .action > span { display: inline-block; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card { transition: border-color .22s ease, box-shadow .22s ease; }
+  .card > a > img, .card .action > span { transition: transform .24s ease; }
+  .card:hover {
+    border-color: color-mix(in srgb, var(--project-light, var(--accent)) 70%, var(--border));
+    box-shadow: 0 0 1.4rem color-mix(in srgb, var(--project-light, var(--accent)) 16%, transparent);
+  }
+  .card:hover > a > img { transform: scale(1.025); }
+  .card:hover .action > span { transform: translateX(.28rem); }
+}
