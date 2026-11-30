@@ -48,30 +48,36 @@ function addProjectPagination() {
 
   const slug = window.location.hash.split('?')[0].split('/').at(-1);
   const index = projectOrder?.findIndex(project => project.slug === slug) ?? -1;
-  const next = index >= 0 ? projectOrder[index + 1] : null;
-  const previous = article.querySelector('.project-pagination');
-  const key = slug + ':' + (next?.slug ?? '');
-  if (previous?.dataset.projectKey === key) return;
+  const neighbors = index >= 0 ? [projectOrder[index - 1], projectOrder[index + 1]] : [];
+  const [previous, next] = neighbors;
+  const existing = article.querySelector('.project-pagination');
+  const key = [slug, previous?.slug, next?.slug].join(':');
+
+  if (existing?.dataset.projectKey === key) {
+    if (article.lastElementChild !== existing) article.append(existing);
+    return;
+  }
 
   const nav = document.createElement('nav');
   nav.className = 'project-pagination';
   nav.dataset.projectKey = key;
   nav.setAttribute('aria-label', 'Project navigation');
 
-  if (next) {
-    const nextLink = document.createElement('a');
-    nextLink.href = '#/portfolio/' + next.slug;
-    nextLink.textContent = 'Next project: ' + next.title + ' →';
-    nav.append(nextLink);
+  function addLink(position, href, text, title) {
+    const link = document.createElement('a');
+    link.className = 'pagination-' + position;
+    link.href = href;
+    link.textContent = text;
+    if (title) link.setAttribute('aria-label', text + ': ' + title);
+    nav.append(link);
   }
 
-  const home = document.createElement('a');
-  home.href = '#/';
-  home.textContent = 'Back to home';
-  nav.append(home);
+  if (previous) addLink('previous', '#/portfolio/' + previous.slug, '← Previous project', previous.title);
+  addLink('home', '#/', 'Back to home');
+  if (next) addLink('next', '#/portfolio/' + next.slug, 'Next project →', next.title);
 
-  if (previous) previous.replaceWith(nav);
-  else article.append(nav);
+  existing?.remove();
+  article.append(nav);
 }
 
 function enhanceProject() {
