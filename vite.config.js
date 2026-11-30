@@ -11,7 +11,9 @@ export default defineConfig({
     emptyOutDir: true,
     assetsInlineLimit: 0,
     rollupOptions: {
-      output: { entryFileNames: 'assets/portfolio.js', assetFileNames: 'assets/[name][extname]' },
+      output: { assetFileNames: (asset) => asset.names.some((name) => name.endsWith('.css'))
+        ? 'assets/[name]-[hash][extname]'
+        : 'assets/[name][extname]' },
     },
   },
 });

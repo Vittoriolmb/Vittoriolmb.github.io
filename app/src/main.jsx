@@ -73,11 +73,7 @@ function Project() {
         loading="lazy"
         allowFullScreen
       />
-      <a className="action" href={`https://www.youtube.com/watch?v=${project.video}`}>Watch on YouTube</a>
     </div>}
-    {project.designDocument && <a className="document-link" href={project.designDocument.url}>
-      {project.designDocument.label} <span aria-hidden="true">↗</span>
-    </a>}
     <section className="prose" aria-labelledby="overview">
       <h2 id="overview">Overview</h2>
       <TextBlocks blocks={project.overview} />
@@ -86,6 +82,9 @@ function Project() {
       <h2 id="contribution">My role</h2>
       <TextBlocks blocks={project.contribution} />
     </section>
+    {project.designDocument && <a className="document-link" href={project.designDocument.url}>
+      {project.designDocument.label} <span aria-hidden="true">↗</span>
+    </a>}
     {!!project.media.length && <section aria-labelledby="gallery">
       <h2 id="gallery">Project gallery</h2>
       <div className="gallery">
