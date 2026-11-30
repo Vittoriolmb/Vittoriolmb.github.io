@@ -109,3 +109,66 @@ h1, h2, h3, .brand {
 .case-study:has(.project-featured-image[src$="/the-secret-weapon.jpg"]) {
   --accent: #ff719e;
 }
+
+/* Decorative motifs sit behind the media and fade towards the page edges. */
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media,
+.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .project-intro-media {
+  position: relative;
+  isolation: isolate;
+}
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media::before,
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media::after,
+.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .project-intro-media::before,
+.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .project-intro-media::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media::before,
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media::after {
+  width: clamp(4.5rem, 12vw, 10rem);
+  aspect-ratio: 1;
+  background:
+    repeating-linear-gradient(30deg, transparent 0 21px, #ae9dff55 21px 22px),
+    repeating-linear-gradient(-30deg, transparent 0 21px, #ae9dff55 21px 22px),
+    radial-gradient(ellipse, #776cf060, transparent 72%);
+  mask-image: radial-gradient(ellipse, #000 12%, transparent 72%);
+}
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media::before {
+  inset: 17% auto auto 0;
+}
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media::after {
+  inset: auto 0 9% auto;
+  opacity: .65;
+}
+.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .project-intro-media::before,
+.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .project-intro-media::after {
+  width: clamp(5rem, 16vw, 14rem);
+  aspect-ratio: 1 / 1.65;
+  background:
+    radial-gradient(ellipse 53% 19% at 60% 21%, #55ddff42, transparent 76%),
+    radial-gradient(ellipse 47% 22% at 37% 38%, #55ddff56, transparent 78%),
+    radial-gradient(ellipse 59% 24% at 53% 52%, #55ddff3d, transparent 78%),
+    radial-gradient(ellipse 47% 20% at 25% 62%, #2399ca44, transparent 76%);
+  filter: blur(7px);
+}
+.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .project-intro-media::before {
+  inset: 0 auto auto 0;
+}
+.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .project-intro-media::after {
+  inset: auto 0 4% auto;
+  transform: scaleX(-1);
+  opacity: .55;
+}
+@media (max-width: 900px) {
+  .case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media::before,
+  .case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .project-intro-media::before {
+    top: -2rem;
+    opacity: .78;
+  }
+  .case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media::after,
+  .case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .project-intro-media::after {
+    display: none;
+  }
+}
