@@ -352,9 +352,9 @@ main > section[aria-labelledby="work-title"] { position: relative; }
 
 
 /* Repeated Greek columns and overlapping water silhouettes behind the arena title. */
-body:has(.arena-sea, .fantome-city, .innsaga-interior, .chrysalis-islands) { overflow-x: clip; }
-.case-title:has(.arena-sea, .fantome-city, .innsaga-interior, .chrysalis-islands) { position: relative; isolation: isolate; }
-.arena-sea, .fantome-city, .innsaga-interior, .chrysalis-islands {
+body:has(.arena-sea, .fantome-city, .innsaga-interior, .chrysalis-islands, .secret-weapon-cards) { overflow-x: clip; }
+.case-title:has(.arena-sea, .fantome-city, .innsaga-interior, .chrysalis-islands, .secret-weapon-cards) { position: relative; isolation: isolate; }
+.arena-sea, .fantome-city, .innsaga-interior, .chrysalis-islands, .secret-weapon-cards {
   position: absolute;
   z-index: -1;
   top: -6rem;
@@ -443,7 +443,7 @@ body:has(.arena-sea, .fantome-city, .innsaga-interior, .chrysalis-islands) { ove
   color: color-mix(in srgb, var(--accent) 23%, transparent);
   transform: scaleX(-1);
 }
-.case-study:has(.arena-sea, .fantome-city, .innsaga-interior, .chrysalis-islands) .project-intro-media { position: relative; z-index: 1; }
+.case-study:has(.arena-sea, .fantome-city, .innsaga-interior, .chrysalis-islands, .secret-weapon-cards) .project-intro-media { position: relative; z-index: 1; }
 @media (max-width: 650px) {
   .arena-sea { opacity: .72; }
   .arena-temple { right: 16%; width: 23%; }
@@ -818,4 +818,47 @@ body:has(.arena-sea, .fantome-city, .innsaga-interior, .chrysalis-islands) { ove
 }
 @media (max-width: 650px) {
   .chrysalis-islands { opacity: .7; }
+}
+
+
+/* The Secret Weapon: a hand of cards spilling in from either side. */
+.secret-weapon-cards {
+  --card-unit: clamp(5rem, 14vw, 15rem);
+  --card-edge: color-mix(in srgb, var(--accent) 56%, var(--background));
+  --card-face: color-mix(in srgb, var(--accent) 41%, var(--background));
+  --card-back: color-mix(in srgb, var(--accent) 11%, var(--background));
+  height: clamp(24rem, 42vw, 40rem);
+}
+.secret-weapon-card {
+  position: absolute;
+  aspect-ratio: 0.72;
+  box-sizing: border-box;
+  border: clamp(1px, .15vw, 3px) solid var(--card-edge);
+  border-radius: 6% / 4.3%;
+  background: var(--card-back);
+}
+.secret-weapon-card-face,
+.secret-weapon-card-reversed {
+  background: var(--card-face);
+}
+.secret-weapon-card::after {
+  content: "";
+  position: absolute;
+  top: 5%;
+  right: 7%;
+  width: 21%;
+  aspect-ratio: 1;
+  background: var(--card-edge);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.secret-weapon-card-face::after,
+.secret-weapon-card-reversed::after {
+  background: var(--card-back);
+}
+.secret-weapon-card-reversed::after {
+  inset: auto auto 5% 7%;
+  transform: rotate(180deg);
+}
+@media (max-width: 650px) {
+  .secret-weapon-cards { opacity: .46; }
 }
