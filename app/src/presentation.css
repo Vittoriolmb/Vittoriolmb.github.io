@@ -474,7 +474,7 @@ body:has(.arena-sea, .fantome-city) { overflow-x: clip; }
   width: 31%;
   border-right: var(--pipe-width) solid var(--pipe-ink);
   border-bottom: var(--pipe-width) solid var(--pipe-ink);
-  border-bottom-right-radius: clamp(2.5rem, 9vw, 9rem);
+  border-bottom-right-radius: clamp(1.65rem, 9vw, 9rem);
 }
 .fantome-pipe::before, .fantome-pipe::after {
   content: "";
@@ -516,7 +516,7 @@ body:has(.arena-sea, .fantome-city) { overflow-x: clip; }
 .fantome-lamp {
   position: absolute;
   top: var(--left-pipe-level);
-  left: 12%;
+  left: 5%;
   margin-top: .9rem;
   width: clamp(1.75rem, 4.3vw, 4rem);
   height: .95rem;
