@@ -69,8 +69,13 @@ function ProjectFigure({ file, url, caption, title, index }) {
   </figure>;
 }
 
+function SectionDivider() {
+  return <div className="section-divider" aria-hidden="true"><span /></div>;
+}
+
 function DesignProcess({ process, project }) {
   return <section className="design-process" aria-labelledby="process-title">
+    <SectionDivider />
     <h2 id="process-title">{process.title}</h2>
     {process.steps.map((step, index) => <div className="process-step" key={step.title}>
       <div className="process-copy">
@@ -119,6 +124,7 @@ function Project() {
       <TextBlocks blocks={project.overview} />
     </section>
     <section className="prose" aria-labelledby="contribution">
+      <SectionDivider />
       <h2 id="contribution">My role</h2>
       <TextBlocks blocks={project.contribution} />
     </section>
