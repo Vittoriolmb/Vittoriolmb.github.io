@@ -40,8 +40,43 @@ function addCaseIndex() {
 
 }
 
+let projectOrder;
+
+function addProjectPagination() {
+  const article = root.querySelector('.case-study');
+  if (!article) return;
+
+  const slug = window.location.hash.split('?')[0].split('/').at(-1);
+  const index = projectOrder?.findIndex(project => project.slug === slug) ?? -1;
+  const next = index >= 0 ? projectOrder[index + 1] : null;
+  const previous = article.querySelector('.project-pagination');
+  const key = slug + ':' + (next?.slug ?? '');
+  if (previous?.dataset.projectKey === key) return;
+
+  const nav = document.createElement('nav');
+  nav.className = 'project-pagination';
+  nav.dataset.projectKey = key;
+  nav.setAttribute('aria-label', 'Project navigation');
+
+  if (next) {
+    const nextLink = document.createElement('a');
+    nextLink.href = '#/portfolio/' + next.slug;
+    nextLink.textContent = 'Next project: ' + next.title + ' →';
+    nav.append(nextLink);
+  }
+
+  const home = document.createElement('a');
+  home.href = '#/';
+  home.textContent = 'Back to home';
+  nav.append(home);
+
+  if (previous) previous.replaceWith(nav);
+  else article.append(nav);
+}
+
 function enhanceProject() {
   addCaseIndex();
+  addProjectPagination();
   if (typeof window.HTMLDialogElement?.prototype.showModal !== 'function') return;
 
   const imageTargets = '.case-study figure a, .case-study .project-featured-image';
@@ -98,6 +133,17 @@ function openImage(target) {
 if (root) {
   new MutationObserver(enhanceProject).observe(root, { childList: true, subtree: true });
   enhanceProject();
+  fetch(new URL('./projects.json', import.meta.url))
+    .then(response => {
+      if (!response.ok) throw new Error('Project list unavailable');
+      return response.json();
+    })
+    .then(projects => {
+      projectOrder = projects;
+      addProjectPagination();
+    })
+    .catch(() => {});
+
   root.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
         event.ctrlKey || event.shiftKey || event.altKey) return;
