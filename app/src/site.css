@@ -45,30 +45,39 @@ h3 { font-size: clamp(1.55rem, 3vw, 2.5rem); }
 .case-study > .action { justify-self: center; }
 .case-title h1 { font-size: clamp(1.325rem, 4vw, 3.375rem); }
 .case-study h2 { font-size: clamp(.875rem, 2vw, 1.35rem); }
-.section-divider {
+.section-heading {
   display: flex;
   align-items: center;
-  gap: .65rem;
-  width: min(78%, 24rem);
-  min-height: 1rem;
-  margin: 0 auto clamp(.9rem, 2vw, 1.5rem);
-  color: var(--accent);
+  gap: clamp(.6rem, 2vw, 1.2rem);
+  width: min(100%, 36rem);
+  margin-inline: auto;
+  padding-block: .45rem;
+  text-align: center;
 }
-.section-divider::before, .section-divider::after {
+.section-heading::before, .section-heading::after {
   content: "";
-  flex: 1;
+  flex: 1 0 .75rem;
   height: 1px;
-  background: linear-gradient(90deg, transparent, currentColor);
+  background: linear-gradient(90deg, transparent, var(--accent));
   opacity: .62;
 }
-.section-divider::after { transform: scaleX(-1); }
-.section-divider span {
-  width: .42rem;
-  height: .42rem;
-  border: 1px solid currentColor;
-  transform: rotate(45deg);
+.section-heading::after { transform: scaleX(-1); }
+.section-heading span {
+  position: relative;
+  isolation: isolate;
 }
-.design-process > .section-divider { margin-bottom: 0; }
+.section-heading span::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 50% auto auto 50%;
+  width: 1.6em;
+  height: 1.6em;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  opacity: .13;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
 .prose { width: min(100%, 100ch); margin-inline: auto; }
 .prose > p, .prose > ul { text-align: start; }
 .prose ul { padding-inline-start: 1.35rem; }

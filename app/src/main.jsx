@@ -69,14 +69,13 @@ function ProjectFigure({ file, url, caption, title, index }) {
   </figure>;
 }
 
-function SectionDivider() {
-  return <div className="section-divider" aria-hidden="true"><span /></div>;
+function SectionHeading({ id, children }) {
+  return <h2 className="section-heading" id={id}><span>{children}</span></h2>;
 }
 
 function DesignProcess({ process, project }) {
   return <section className="design-process" aria-labelledby="process-title">
-    <SectionDivider />
-    <h2 id="process-title">{process.title}</h2>
+    <SectionHeading id="process-title">{process.title}</SectionHeading>
     {process.steps.map((step, index) => <div className="process-step" key={step.title}>
       <div className="process-copy">
         <h3>{step.title}</h3>
@@ -127,13 +126,11 @@ function Project() {
       </div>}
     </div>
     <section className="prose" aria-labelledby="overview">
-      {!!project.links.length && <SectionDivider />}
-      <h2 id="overview">Overview</h2>
+      <SectionHeading id="overview">Overview</SectionHeading>
       <TextBlocks blocks={project.overview} />
     </section>
     <section className="prose" aria-labelledby="contribution">
-      <SectionDivider />
-      <h2 id="contribution">My role</h2>
+      <SectionHeading id="contribution">My role</SectionHeading>
       <TextBlocks blocks={project.contribution} />
     </section>
     {project.designDocument && <a className="document-link" href={project.designDocument.url}>
@@ -141,8 +138,7 @@ function Project() {
     </a>}
     {project.designProcess && <DesignProcess process={project.designProcess} project={project} />}
     {!project.designProcess && !!project.media.length && <section aria-labelledby="gallery">
-      <SectionDivider />
-      <h2 id="gallery">Project gallery</h2>
+      <SectionHeading id="gallery">Project gallery</SectionHeading>
       <div className="gallery">
         {project.media.map((image, index) => <ProjectFigure
           {...image}
