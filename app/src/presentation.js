@@ -297,8 +297,42 @@ function addFantomeCity() {
   title.prepend(city);
 }
 
+function addInnSagaDecor() {
+  const title = root.querySelector('.case-title');
+  const trailer = root.querySelector('.trailer:has(iframe[src$="/DT-SwXcJyGc"])');
+  if (!title || !trailer) {
+    root.querySelectorAll('.innsaga-scene, .innsaga-fire').forEach(element => element.remove());
+    return;
+  }
+  if (!title.querySelector('.innsaga-scene')) {
+    const scene = document.createElement('div');
+    scene.className = 'innsaga-scene';
+    scene.setAttribute('aria-hidden', 'true');
+    for (const className of ['innsaga-hanger', 'innsaga-pot', 'innsaga-bubble innsaga-bubble-first', 'innsaga-bubble innsaga-bubble-second']) {
+      const shape = document.createElement('span');
+      shape.className = className;
+      scene.append(shape);
+    }
+    title.prepend(scene);
+  }
+
+  if (!trailer.querySelector('.innsaga-fire')) {
+    const frame = document.createElement('div');
+    frame.className = 'innsaga-fire';
+    frame.setAttribute('aria-hidden', 'true');
+    for (const position of ['top-left', 'top-right', 'side-left', 'side-right']) {
+      const cluster = document.createElement('span');
+      cluster.className = 'innsaga-fire-cluster innsaga-fire-' + position;
+      cluster.innerHTML = '<i class="innsaga-flame"></i><i class="innsaga-ember"></i><i class="innsaga-ember"></i>';
+      frame.append(cluster);
+    }
+    trailer.prepend(frame);
+  }
+}
+
 function enhanceProject() {
   addHomeTiles();
+  addInnSagaDecor();
   addArenaSea();
   addFantomeCity();
   addProjectMinimap(projectOrder);

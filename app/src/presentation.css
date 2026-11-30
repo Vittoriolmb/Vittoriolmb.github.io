@@ -352,9 +352,9 @@ main > section[aria-labelledby="work-title"] { position: relative; }
 
 
 /* Repeated Greek columns and overlapping water silhouettes behind the arena title. */
-body:has(.arena-sea, .fantome-city) { overflow-x: clip; }
-.case-title:has(.arena-sea, .fantome-city) { position: relative; isolation: isolate; }
-.arena-sea, .fantome-city {
+body:has(.arena-sea, .fantome-city, .innsaga-scene) { overflow-x: clip; }
+.case-title:has(.arena-sea, .fantome-city, .innsaga-scene) { position: relative; isolation: isolate; }
+.arena-sea, .fantome-city, .innsaga-scene {
   position: absolute;
   z-index: -1;
   top: -6rem;
@@ -567,4 +567,109 @@ body:has(.arena-sea, .fantome-city) { overflow-x: clip; }
 }
 @media (max-width: 650px) {
   .fantome-city { opacity: .75; }
+}
+
+
+/* InnSaga uses the shared clear-center hero mask; the fire is tied to the video. */
+.innsaga-scene { --inn-ink: color-mix(in srgb, var(--accent) 41%, transparent); }
+.innsaga-hanger {
+  position: absolute;
+  top: 16%;
+  left: 3%;
+  width: 15%;
+  height: 45%;
+  background: var(--inn-ink);
+  clip-path: polygon(0 10%, 12% 10%, 12% 0, 25% 0, 25% 10%, 100% 10%, 100% 23%,
+    60% 23%, 25% 51%, 25% 100%, 12% 100%, 12% 23%, 0 23%, 0 10%,
+    25% 23%, 45% 23%, 25% 41%, 25% 23%);
+}
+.innsaga-pot {
+  position: absolute;
+  top: 43%;
+  left: 12%;
+  width: 10%;
+  height: 17%;
+  background: var(--inn-ink);
+  border-radius: 12% 12% 45% 45% / 10% 10% 82% 82%;
+}
+.innsaga-pot::before {
+  content: "";
+  position: absolute;
+  inset: -65% 10% 70%;
+  border: clamp(2px, .34vw, 5px) solid var(--inn-ink);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.innsaga-pot::after {
+  content: "";
+  position: absolute;
+  left: 48%;
+  bottom: 160%;
+  width: clamp(2px, .33vw, 5px);
+  height: 63%;
+  background: var(--inn-ink);
+}
+.innsaga-bubble {
+  position: absolute;
+  width: 14%;
+  height: 23%;
+  border-radius: 52%;
+  background: var(--inn-ink);
+}
+.innsaga-bubble::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  bottom: -13%;
+  width: 24%;
+  height: 31%;
+  background: var(--inn-ink);
+  clip-path: polygon(10% 0, 100% 0, 0 100%);
+}
+.innsaga-bubble-first { top: 21%; right: 9%; }
+.innsaga-bubble-second { top: 34%; right: 3%; width: 11%; height: 20%; transform: scaleX(-1); opacity: .7; }
+
+.trailer:has(.innsaga-fire) { position: relative; isolation: isolate; }
+.trailer:has(.innsaga-fire) iframe { position: relative; z-index: 1; }
+.innsaga-fire { position: absolute; inset: 0; pointer-events: none; }
+.innsaga-fire-cluster {
+  position: absolute;
+  width: clamp(1.7rem, 5vw, 4.5rem);
+  aspect-ratio: 1.16;
+  color: var(--accent);
+}
+.innsaga-fire-top-left { top: 0; left: 0; transform: translate(-43%, -87%); }
+.innsaga-fire-top-right { top: 0; right: 0; transform: translate(43%, -87%) scaleX(-1); }
+.innsaga-fire-side-left { top: 36%; left: 0; width: clamp(1.35rem, 3.3vw, 2.8rem); transform: translate(-76%, -72%) rotate(-24deg); }
+.innsaga-fire-side-right { top: 48%; right: 0; width: clamp(1.35rem, 3.1vw, 2.65rem); transform: translate(76%, -72%) scaleX(-1) rotate(-24deg); }
+.innsaga-flame, .innsaga-ember { position: absolute; display: block; background: currentColor; }
+.innsaga-flame {
+  inset: 0;
+  opacity: .8;
+  clip-path: polygon(0 70%, 4% 55%, 13% 43%, 20% 30%, 21% 18%, 15% 6%, 28% 13%, 36% 24%,
+    38% 36%, 33% 48%, 34% 61%, 43% 70%, 40% 58%, 44% 46%, 56% 36%, 61% 26%, 67% 39%,
+    64% 52%, 69% 63%, 78% 69%, 76% 57%, 84% 66%, 89% 78%, 100% 91%, 95% 100%, 18% 100%, 6% 91%);
+}
+.innsaga-ember {
+  width: .32rem;
+  height: .32rem;
+  top: 7%;
+  left: 49%;
+  transform: rotate(45deg);
+  opacity: .58;
+}
+.innsaga-ember:last-child { top: 25%; left: 85%; width: .22rem; height: .22rem; opacity: .44; }
+@media (prefers-reduced-motion: no-preference) {
+  .innsaga-ember { animation: innsaga-ember-rise 4.8s ease-out infinite; }
+  .innsaga-ember:last-child { animation-delay: -2.2s; }
+  .innsaga-fire-top-right .innsaga-ember { animation-delay: -3.1s; }
+}
+@keyframes innsaga-ember-rise {
+  0% { transform: translateY(3px) rotate(45deg); opacity: 0; }
+  24% { opacity: .65; }
+  75%, 100% { transform: translate(-5px, -20px) rotate(67deg); opacity: 0; }
+}
+@media (max-width: 650px) {
+  .innsaga-scene { opacity: .7; }
+  .innsaga-fire-side-left { transform: translate(-65%, -72%) rotate(-24deg); }
+  .innsaga-fire-side-right { transform: translate(65%, -72%) scaleX(-1) rotate(-24deg); }
 }
