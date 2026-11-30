@@ -67,11 +67,13 @@ h1, h2, h3, .brand {
 
 .card-featured:has(> a[href$="/isometric-tactical-rpg-arena"]),
 .case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) {
+  --accent: #ae9dff;
   --project-light: #776cf0;
   --project-tint: #211c3b;
 }
 .card-featured:has(> a[href$="/le-fantome-decleau"]),
 .case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) {
+  --accent: #55ddff;
   --project-light: #78cdd7;
   --project-tint: #12292f;
 }
@@ -97,4 +99,13 @@ h1, h2, h3, .brand {
   }
   .card:hover > a > img { transform: scale(1.025); }
   .card:hover .action > span { transform: translateX(.28rem); }
+}
+
+.card:has(> a[href$="/chrysalis"]),
+.case-study:has(.project-featured-image[src$="/chrysalis.jpg"]) {
+  --accent: #f3f2f8;
+}
+.card:has(> a[href$="/the-secret-weapon"]),
+.case-study:has(.project-featured-image[src$="/the-secret-weapon.jpg"]) {
+  --accent: #ff719e;
 }
