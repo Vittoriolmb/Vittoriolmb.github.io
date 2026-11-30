@@ -659,11 +659,11 @@ body:has(.arena-sea, .fantome-city, .innsaga-scene) { overflow-x: clip; }
 }
 .innsaga-fire-top-left {
   left: 0;
-  transform: translate(-24%, calc(-100% + var(--flame-overlap)));
+  transform: translate(0%, calc(-100% + var(--flame-overlap)));
 }
 .innsaga-fire-top-right {
   right: 0;
-  transform: translate(25%, calc(-100% + var(--flame-overlap)));
+  transform: translate(6%, calc(-100% + var(--flame-overlap)));
 }
 
 .innsaga-fire-upper-left, .innsaga-fire-upper-right, .innsaga-fire-upper-edge {
