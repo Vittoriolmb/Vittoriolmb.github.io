@@ -38,12 +38,23 @@ function addCaseIndex() {
     title.append(nav);
   }
 
-  if (typeof HTMLDialogElement.prototype.showModal === 'function') {
-    root.querySelectorAll('.design-process figure a:not([data-map-viewer])').forEach(link => {
-      link.dataset.mapViewer = '';
-      const image = link.querySelector('img');
-      if (image?.alt) link.setAttribute('aria-label', 'Enlarge: ' + image.alt);
-    });
+}
+
+function enhanceProject() {
+  addCaseIndex();
+  if (typeof window.HTMLDialogElement?.prototype.showModal !== 'function') return;
+
+  const imageTargets = '.case-study figure a, .case-study .project-featured-image';
+  for (const target of root.querySelectorAll(imageTargets)) {
+    const isCover = target.matches('img');
+    const image = isCover ? target : target.querySelector('img');
+    if (!image) continue;
+    target.dataset.mapViewer = '';
+    target.setAttribute('aria-label', 'Enlarge: ' + image.alt);
+    if (isCover) {
+      target.tabIndex = 0;
+      target.setAttribute('role', 'button');
+    }
   }
 }
 
@@ -68,27 +79,35 @@ function createViewer() {
   return dialog;
 }
 
+function openImage(target) {
+  const image = target.matches('img') ? target : target.querySelector('img');
+  if (!image) return false;
+
+  viewer ??= createViewer();
+  trigger = target;
+  const enlarged = viewer.querySelector('img');
+  enlarged.src = target.href || image.currentSrc || image.src;
+  enlarged.alt = image.alt;
+  const caption = viewer.querySelector('p');
+  caption.textContent = target.closest('figure')?.querySelector('figcaption')?.textContent || '';
+  caption.hidden = !caption.textContent;
+  viewer.showModal();
+  return true;
+}
+
 if (root) {
-  new MutationObserver(addCaseIndex).observe(root, { childList: true, subtree: true });
-  addCaseIndex();
+  new MutationObserver(enhanceProject).observe(root, { childList: true, subtree: true });
+  enhanceProject();
   root.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
         event.ctrlKey || event.shiftKey || event.altKey) return;
-
-    const link = event.target.closest('a[data-map-viewer]');
-    const image = link?.querySelector('img');
-    if (!image) return;
-
-    viewer ??= createViewer();
-    trigger = link;
-    const enlarged = viewer.querySelector('img');
-    enlarged.src = link.href;
-    enlarged.alt = image.alt;
-    const caption = viewer.querySelector('p');
-    caption.textContent = link.closest('figure').querySelector('figcaption')?.textContent || '';
-    caption.hidden = !caption.textContent;
-    viewer.showModal();
-    event.preventDefault();
+    const target = event.target.closest('[data-map-viewer]');
+    if (target && openImage(target)) event.preventDefault();
+  });
+  root.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const target = event.target.closest('img[data-map-viewer]');
+    if (target && openImage(target)) event.preventDefault();
   });
   window.addEventListener('hashchange', () => { if (viewer?.open) viewer.close(); });
 }

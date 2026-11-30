@@ -33,7 +33,7 @@ h1, h2, h3, .brand {
 .case-index button { padding: .3rem .25rem; }
 .case-index button:hover { text-decoration: underline; text-underline-offset: .2em; }
 .case-study h2 { scroll-margin-top: 2rem; }
-.design-process figure a[data-map-viewer] { cursor: zoom-in; }
+.case-study [data-map-viewer] { cursor: zoom-in; }
 .map-viewer {
   width: min(94vw, 1280px);
   max-height: 94dvh;
@@ -109,51 +109,39 @@ h1, h2, h3, .brand {
   --accent: #ff719e;
 }
 
-/* Repeated linework in the outside gutters, fading vertically. */
-.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]),
-.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) {
-  position: relative;
-}
-.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) {
-  --edge-pattern:
-    repeating-linear-gradient(30deg, transparent 0 17px, currentColor 17px 18px),
-    repeating-linear-gradient(-30deg, transparent 0 17px, currentColor 17px 18px);
-}
-.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) {
-  --edge-pattern:
-    radial-gradient(ellipse 26px 42px at 100% 0, transparent 94%, currentColor 96% 98%, transparent 100%) 0 0 / 52px 84px,
-    radial-gradient(ellipse 26px 42px at 0 100%, transparent 94%, currentColor 96% 98%, transparent 100%) 26px 0 / 52px 84px;
-}
-.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"])::before,
-.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"])::after,
-.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"])::before,
-.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"])::after {
-  content: "";
-  position: absolute;
-  top: 1.5rem;
-  width: clamp(.45rem, calc((100vw - 100%) / 2 - 1rem), 7rem);
-  height: min(76rem, 85%);
-  color: color-mix(in srgb, var(--accent) 38%, transparent);
-  background: var(--edge-pattern);
-  mask-image: linear-gradient(to bottom, #000 5%, transparent 100%);
-  pointer-events: none;
-}
-.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"])::before,
-.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"])::before {
-  left: calc((100% - 100vw) / 2 + .75rem);
-}
-.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"])::after,
-.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"])::after {
-  right: calc((100% - 100vw) / 2 + .75rem);
-  transform: scaleX(-1);
-  opacity: .65;
-}
-@media (max-width: 650px) {
+/* Single-color motifs in the outer gutters. */
+@media (min-width: 1216px) {
+  .case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) {
+    --edge-shape: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2076%20152%22%3E%3Cpath%20d%3D%22M10%2010h17v17H10z%20M40%2025h19v10H49v9h-9z%20M20%2058h22v22H20z%20M52%2079h11v11H52z%20M8%20106h16v16H8z%20M35%20121h22v22H35v-11h-6v-11z%22%2F%3E%3C%2Fsvg%3E");
+  }
+  .case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) {
+    --edge-shape: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2076%20152%22%3E%3Cpath%20d%3D%22M16%2049c-9%200-11-12-4-17%200-10%2013-14%2020-9%208-4%2017%201%2016%209%208%203%206%2015-4%2015H34m-8%200h-4%20M29%20113c-10%200-12-12-4-17%201-9%2011-12%2017-7%208-4%2018%201%2018%209%2010%202%208%2013-1%2013H49m-8%200h-6%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M14%2064h9m32-46h5M12%20120h5m40%2012h8%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+  }
+  .case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]),
+  .case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) { position: relative; }
+
   .case-study:has(.project-featured-image[src$="/arena-isometric-render.png"])::before,
   .case-study:has(.project-featured-image[src$="/arena-isometric-render.png"])::after,
   .case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"])::before,
   .case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"])::after {
-    opacity: .45;
-    height: min(30rem, 50%);
+    content: "";
+    position: absolute;
+    top: 2rem;
+    width: clamp(2rem, calc((100vw - 100%) / 2 - 1.65rem), 4.75rem);
+    height: min(66rem, 75%);
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--accent) 45%, transparent), transparent);
+    mask: var(--edge-shape) center top / 100% auto repeat-y;
+    pointer-events: none;
+  }
+  .case-study:has(.project-featured-image[src$="/arena-isometric-render.png"])::before,
+  .case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"])::before {
+    left: calc((100% - 100vw) / 2 + 1rem);
+  }
+  .case-study:has(.project-featured-image[src$="/arena-isometric-render.png"])::after,
+  .case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"])::after {
+    right: calc((100% - 100vw) / 2 + 1rem);
+    mask-position: center 2rem;
+    transform: scaleX(-1);
+    opacity: .8;
   }
 }
