@@ -298,10 +298,27 @@ function addFantomeCity() {
 }
 
 function addInnSagaDecor() {
+  const title = root.querySelector('.case-title');
   const trailer = root.querySelector('.trailer:has(iframe[src$="/DT-SwXcJyGc"])');
-  if (!trailer) {
-    root.querySelectorAll('.innsaga-fire').forEach(element => element.remove());
+  if (!title || !trailer) {
+    root.querySelectorAll('.innsaga-fire, .innsaga-interior').forEach(element => element.remove());
     return;
+  }
+  if (!title.querySelector('.innsaga-interior')) {
+    const interior = document.createElement('div');
+    interior.className = 'innsaga-interior';
+    interior.setAttribute('aria-hidden', 'true');
+    for (const shape of [
+      'arch innsaga-arch-left', 'arch innsaga-arch-left-small',
+      'arch innsaga-arch-right', 'arch innsaga-arch-right-small',
+      'frame innsaga-frame-left', 'frame innsaga-frame-right',
+      'shelves', 'benches',
+    ]) {
+      const piece = document.createElement('span');
+      piece.className = 'innsaga-' + shape;
+      interior.append(piece);
+    }
+    title.prepend(interior);
   }
   if (!trailer.querySelector('.innsaga-fire')) {
     const frame = document.createElement('div');
