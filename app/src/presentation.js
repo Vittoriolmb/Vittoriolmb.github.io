@@ -229,8 +229,48 @@ function addHomeTiles() {
   intro.prepend(background);
 }
 
+const arenaPillars = [
+  [-2, 4, 18, 8, ''],
+  [12, 57, 10, -25, ''],
+  [24, 21, 6, 3, 'broken'],
+  [82, 57, 7, -9, 'broken'],
+  [89, 2, 17, -8, ''],
+];
+
+function addArenaSea() {
+  const title = root.querySelector('.case-title');
+  if (!title) return;
+  const existing = title.querySelector('.arena-sea');
+  const arena = root.querySelector('.project-featured-image[src$="/arena-isometric-render.png"]');
+  if (!arena) {
+    existing?.remove();
+    return;
+  }
+  if (existing) return;
+
+  const scene = document.createElement('div');
+  scene.className = 'arena-sea';
+  scene.setAttribute('aria-hidden', 'true');
+  for (const [x, y, width, angle, variant] of arenaPillars) {
+    const pillar = document.createElement('span');
+    pillar.className = variant ? 'arena-pillar arena-pillar-' + variant : 'arena-pillar';
+    pillar.style.setProperty('--pillar-x', x + '%');
+    pillar.style.setProperty('--pillar-y', y + '%');
+    pillar.style.setProperty('--pillar-width', width + '%');
+    pillar.style.setProperty('--pillar-angle', angle + 'deg');
+    scene.append(pillar);
+  }
+  for (const className of ['arena-temple', 'arena-water arena-water-back', 'arena-water arena-water-front']) {
+    const shape = document.createElement('span');
+    shape.className = className;
+    scene.append(shape);
+  }
+  title.prepend(scene);
+}
+
 function enhanceProject() {
   addHomeTiles();
+  addArenaSea();
   addProjectMinimap(projectOrder);
   syncMinimap();
   updateFantomeCard();
