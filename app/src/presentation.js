@@ -393,24 +393,24 @@ function addSecretWeaponCards() {
   const scene = document.createElement('div');
   scene.className = 'secret-weapon-cards';
   scene.setAttribute('aria-hidden', 'true');
+  const fan = document.createElement('div');
+  fan.className = 'secret-weapon-card-fan';
   const cards = [
     [-0.32, 5, 0.72, -24, 'back'], [-0.42, 18, 1.03, -13, 'face'],
     [-0.35, 38, 1.24, 10, 'back'], [-0.29, 59, 1.38, 23, 'face'],
-    [0.09, 9, 0.58, -28, 'back'], [0.24, 7, 0.61, -12, 'face'],
-    [0.40, 8, 0.63, 13, 'back'], [0.03, 42, 0.49, -30, 'back'],
-    [0.15, 41, 0.52, -15, 'face'], [0.28, 40, 0.55, 10, 'back'],
-    [0.43, 62, 0.67, 25, 'reversed'],
   ];
   for (const [offset, y, size, angle, side] of cards) {
     const card = document.createElement('span');
     card.className = 'secret-weapon-card secret-weapon-card-' + side;
-    const edge = offset < 0 ? 'left' : 'right';
-    card.style[edge] = `calc(var(--card-unit) * ${offset})`;
+    card.style.left = `calc(var(--card-unit) * ${offset})`;
     card.style.top = y + '%';
     card.style.width = `calc(var(--card-unit) * ${size})`;
     card.style.rotate = angle + 'deg';
-    scene.append(card);
+    fan.append(card);
   }
+  const mirroredFan = fan.cloneNode(true);
+  mirroredFan.classList.add('secret-weapon-card-fan-mirrored');
+  scene.append(fan, mirroredFan);
   title.prepend(scene);
 }
 

@@ -829,6 +829,11 @@ body:has(.arena-sea, .fantome-city, .innsaga-interior, .chrysalis-islands, .secr
   --card-back: color-mix(in srgb, var(--accent) 11%, var(--background));
   height: clamp(24rem, 42vw, 40rem);
 }
+.secret-weapon-card-fan {
+  position: absolute;
+  inset: 0;
+}
+.secret-weapon-card-fan-mirrored { transform: scaleX(-1); }
 .secret-weapon-card {
   position: absolute;
   aspect-ratio: 0.72;
@@ -837,8 +842,7 @@ body:has(.arena-sea, .fantome-city, .innsaga-interior, .chrysalis-islands, .secr
   border-radius: 6% / 4.3%;
   background: var(--card-back);
 }
-.secret-weapon-card-face,
-.secret-weapon-card-reversed {
+.secret-weapon-card-face {
   background: var(--card-face);
 }
 .secret-weapon-card::after {
@@ -851,13 +855,8 @@ body:has(.arena-sea, .fantome-city, .innsaga-interior, .chrysalis-islands, .secr
   background: var(--card-edge);
   clip-path: polygon(0 0, 100% 0, 100% 100%);
 }
-.secret-weapon-card-face::after,
-.secret-weapon-card-reversed::after {
+.secret-weapon-card-face::after {
   background: var(--card-back);
-}
-.secret-weapon-card-reversed::after {
-  inset: auto auto 5% 7%;
-  transform: rotate(180deg);
 }
 @media (max-width: 650px) {
   .secret-weapon-cards { opacity: .46; }
