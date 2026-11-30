@@ -308,20 +308,25 @@ function addInnSagaDecor() {
     const scene = document.createElement('div');
     scene.className = 'innsaga-scene';
     scene.setAttribute('aria-hidden', 'true');
-    for (const className of [
-      'innsaga-back-flame innsaga-back-flame-left',
-      'innsaga-back-flame innsaga-back-flame-low',
-      'innsaga-back-flame innsaga-back-flame-right',
-      'innsaga-pot innsaga-pot-large',
-      'innsaga-pot innsaga-pot-small',
-      'innsaga-plates',
-      'innsaga-bowl',
-      'innsaga-bubble innsaga-bubble-first',
-      'innsaga-bubble innsaga-bubble-second',
-    ]) {
-      const shape = document.createElement('span');
-      shape.className = className;
-      scene.append(shape);
+    for (const variant of ['back', 'front']) {
+      const band = document.createElement('span');
+      band.className = 'innsaga-fire-band innsaga-fire-band-' + variant;
+      scene.append(band);
+    }
+
+    const cookware = document.createElement('div');
+    cookware.className = 'innsaga-cookware';
+    for (const className of ['innsaga-pot innsaga-pot-large', 'innsaga-pot innsaga-pot-small', 'innsaga-plates', 'innsaga-bowl']) {
+      const piece = document.createElement('span');
+      piece.className = className;
+      cookware.append(piece);
+    }
+    scene.append(cookware);
+
+    for (const variant of ['first', 'second']) {
+      const bubble = document.createElement('span');
+      bubble.className = 'innsaga-bubble innsaga-bubble-' + variant;
+      scene.append(bubble);
     }
     title.prepend(scene);
   }
