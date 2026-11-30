@@ -642,7 +642,9 @@ body:has(.arena-sea, .fantome-city, .innsaga-scene) { overflow-x: clip; }
   z-index: 1;
   background: var(--background);
 }
-.innsaga-fire { position: absolute; inset: 0; pointer-events: none; }
+/* The decorative group has no box, so each flame is positioned from the trailer. */
+.innsaga-fire { display: contents; }
+.innsaga-fire-cluster { pointer-events: none; }
 .innsaga-fire-cluster {
   position: absolute;
   width: clamp(1.7rem, 5vw, 4.5rem);
@@ -651,11 +653,18 @@ body:has(.arena-sea, .fantome-city, .innsaga-scene) { overflow-x: clip; }
   transform-origin: 50% 100%;
 }
 .innsaga-fire-top-left, .innsaga-fire-top-right {
-  top: calc(var(--radius) + 4px);
+  --flame-overlap: calc(var(--radius) + 4px);
+  top: 0;
   width: clamp(2.4rem, 6vw, 5.2rem);
 }
-.innsaga-fire-top-left { left: 0; transform: translate(-24%, -100%); }
-.innsaga-fire-top-right { right: 0; transform: translate(25%, -100%); }
+.innsaga-fire-top-left {
+  left: 0;
+  transform: translate(-24%, calc(-100% + var(--flame-overlap)));
+}
+.innsaga-fire-top-right {
+  right: 0;
+  transform: translate(25%, calc(-100% + var(--flame-overlap)));
+}
 
 .innsaga-fire-upper-left, .innsaga-fire-upper-right, .innsaga-fire-upper-edge {
   top: 3px;
