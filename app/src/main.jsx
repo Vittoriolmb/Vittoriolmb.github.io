@@ -93,9 +93,14 @@ function Project() {
     {project.designDocument && <a className="document-link" href={project.designDocument.url}>
       {project.designDocument.label} <span aria-hidden="true">↗</span>
     </a>}
-    {!!project.links.length && <div className="project-links">
-      {project.links.map(({ url, label }) => <a className="action" key={url} href={url}>{label} ↗</a>)}
-    </div>}
+    {!!project.links.length && <section className="project-download" aria-labelledby="download-title">
+      <h2 id="download-title">Get the game</h2>
+      <div className="project-links">
+        {project.links.map(({ url, label }) => <a className="store-link" key={url} href={url}>
+          {label} <span aria-hidden="true">↗</span>
+        </a>)}
+      </div>
+    </section>}
     {!!project.media.length && <section aria-labelledby="gallery">
       <h2 id="gallery">Project gallery</h2>
       <div className="gallery">
