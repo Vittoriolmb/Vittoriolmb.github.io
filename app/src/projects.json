@@ -68,7 +68,7 @@
   {
     "slug": "le-fantome-decleau",
     "title": "Le Fantome D'Ecleau",
-    "role": "Level & Puzzle Design · Unity",
+    "role": "Level & Puzzle Design · Unity 6",
     "cover": "le-fantome-decleau.jpg",
     "overview": [
       "Le Fantôme d’Écleau is an open-map puzzle exploration game inspired by \"Metroidbrania\" style design, where player knowledge becomes a core gameplay mechanic.",
@@ -137,7 +137,7 @@
   {
     "slug": "innsaga",
     "title": "InnSaga",
-    "role": "Gameplay Design · Unreal Engine",
+    "role": "Gameplay Design · Unreal Engine 5",
     "cover": "innsaga.png",
     "overview": [
       "InnSaga is a single-player cooking game where you influence the stories of the characters who visit your inn by serving them a dish of your choice. The goal was to create a cozy, immersive atmosphere that would draw the player into a branching narrative.",
@@ -187,7 +187,7 @@
   {
     "slug": "chrysalis",
     "title": "Chrysalis",
-    "role": "Gameplay & Level Design · Unity",
+    "role": "Gameplay & Level Design · Unity 5",
     "cover": "chrysalis.jpg",
     "overview": [
       "Chrysalis is a short indie game that mixes puzzle-solving and combat. You play as a mysterious cloaked figure wearing a tribal mask, exploring a series of islands that act as levels. Each island features a unique theme, aesthetic, and different puzzles to solve. The main mechanic is the ability to switch to an alternate “spirit” view, revealing hidden objects and interactions. This allows you to overcome obstacles that are invisible in the normal world."
@@ -229,7 +229,7 @@
   {
     "slug": "the-secret-weapon",
     "title": "The Secret Weapon",
-    "role": "Game Design · Unity",
+    "role": "Game Design · Unity 5",
     "cover": "the-secret-weapon.jpg",
     "overview": [
       "The Secret Weapon is a chaotic multiplayer card game created during the Global Game Jam 2024, inspired by titles like Cards Against Humanity and Dixit. In each round, one player acts as the Master, who selects a prompt from three random phrases. The other players must respond by playing the funniest card from their hand. The Master then chooses the card they find the most amusing, awarding a point to the player who played it. The first player to reach 5 points wins.",

@@ -201,6 +201,12 @@ function enhanceProject() {
   addAboutSection();
   addCaseIndex();
   addProjectPagination();
+  const role = root.querySelector('.case-title .role');
+  if (role && projectOrder) {
+    const slug = window.location.hash.split('?')[0].split('/').at(-1);
+    const project = projectOrder.find(entry => entry.slug === slug);
+    if (project && role.textContent !== project.role) role.textContent = project.role;
+  }
   if (typeof window.HTMLDialogElement?.prototype.showModal !== 'function') return;
 
   const imageTargets = '.case-study figure a, .case-study .project-featured-image';
