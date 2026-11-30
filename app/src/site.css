@@ -13,19 +13,29 @@ nav a { text-decoration: none; }
 nav a:hover, nav a[aria-current] { color: var(--accent); }
 .brand { font-weight: 750; }
 .hero { padding-block: clamp(3rem, 9vw, 7rem) clamp(2.5rem, 6vw, 4rem); }
+.home-intro { padding-block: clamp(2rem, 5vw, 3.6rem) 2.25rem; }
+.home-intro h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); }
+.home-intro p { margin: .65rem 0 0; color: var(--muted); }
+.home-intro .home-role { color: var(--accent); font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 650; }
+.work-title { font-size: clamp(1.4rem, 3vw, 2rem); }
 h1, h2, h3 { margin: 0; line-height: 1.05; letter-spacing: -.045em; }
 h1 { font-size: clamp(2.65rem, 8vw, 6.75rem); }
 h2 { font-size: clamp(1.75rem, 4vw, 2.7rem); margin-bottom: 1rem; }
 h3 { font-size: clamp(1.55rem, 3vw, 2.5rem); }
 .role { color: var(--accent); font: .82rem/1.45 var(--font-meta); margin: 0 0 .8rem; }
-.projects, .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.projects, .gallery { display: grid; gap: 1rem; }
+.projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card, figure { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
 .card:hover { border-color: var(--accent); }
 .card a { display: block; height: 100%; text-decoration: none; border-radius: inherit; overflow: hidden; }
-.card:first-child { grid-column: 1 / -1; }
-.card:first-child a { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; }
+.card-featured { grid-column: 1 / -1; }
+.card-featured a { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; }
 .card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.card:first-child img { object-fit: contain; background: var(--background); }
+.card-featured img { object-fit: contain; background: var(--background); }
+.card:not(.card-featured) h3 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); }
+.card:not(.card-featured) .card-content { padding: 1.25rem; }
+.card:not(.card-featured) .card-summary { font-size: .93rem; }
 .card-content { padding: clamp(1.25rem, 3vw, 2.25rem); }
 .action { color: var(--accent); font-weight: 650; text-underline-offset: .25em; }
 .card-summary, .card-engine { margin: .75rem 0 0; color: var(--muted); }
@@ -36,7 +46,8 @@ h3 { font-size: clamp(1.55rem, 3vw, 2.5rem); }
 .case-title h1 { font-size: clamp(1.325rem, 4vw, 3.375rem); }
 .case-study h2 { font-size: clamp(.875rem, 2vw, 1.35rem); }
 .prose { width: min(100%, 100ch); margin-inline: auto; }
-.prose ul { list-style-position: inside; padding-inline-start: 0; }
+.prose > p, .prose > ul { text-align: start; }
+.prose ul { padding-inline-start: 1.35rem; }
 .prose p, .prose li, figcaption, .site-footer { color: var(--muted); }
 .prose li + li { margin-top: .45rem; }
 .trailer, .project-featured-image { width: min(100%, 880px); margin-inline: auto; }
@@ -46,6 +57,27 @@ figure { margin: 0; }
 figure a, figure img { display: block; width: 100%; border-radius: inherit; }
 figure img { aspect-ratio: 16 / 10; object-fit: contain; }
 figcaption { padding: .65rem 1rem; }
+.design-process {
+  width: min(100%, 1040px);
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+.design-process > h2 { margin-bottom: 0; }
+.process-step {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  padding: clamp(1rem, 3vw, 1.75rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.process-copy { text-align: start; }
+.process-copy h3 { font-size: clamp(1.2rem, 2.5vw, 1.8rem); }
+.process-copy p { margin: .7rem 0 0; color: var(--muted); }
+.process-step figure { background: var(--background); }
 .document-link {
   justify-self: center;
   display: inline-flex;
@@ -82,6 +114,6 @@ figcaption { padding: .65rem 1rem; }
 .project-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; }
 .site-footer { border-width: 1px 0 0; margin-top: 4rem; }
 @media (max-width: 650px) {
-  .projects, .gallery, .card:first-child a { display: block; }
-  .card, figure { margin-bottom: 1rem; }
+  .projects, .gallery, .process-step { grid-template-columns: minmax(0, 1fr); }
+  .card-featured a { display: block; }
 }

@@ -42,7 +42,34 @@
       "url": "https://drive.google.com/file/d/1Xf-hPykJadHQIFkzgtUJ9mIVwRoBRclw/view?usp=sharing"
     },
     "summaryRole": "Designed and iterated on a tactical boss arena for a turn-based isometric RPG. Focused on line-of-sight management, environmental interaction and encounter flow, creating a level that enhances pre-existing gameplay systems through layout and terrain design.",
-    "engine": "Unity 6"
+    "engine": "Unity 6",
+    "featuredOnHome": true,
+    "designProcess": {
+      "title": "Designing the encounter",
+      "steps": [
+        {
+          "title": "Lay out the arena",
+          "text": "I used the 2D plan to organize the terrain around positioning and movement. The layout gives players room to approach the boss from different parts of the arena.",
+          "image": "isometric-tactical-rpg-arena-1.webp"
+        },
+        {
+          "title": "Make positioning matter",
+          "text": "I mapped the safe zones and the boss’s initial line of sight to check where players could take cover and where they would be exposed. The terrain lets players influence the encounter through movement and positioning.",
+          "image": "isometric-tactical-rpg-arena-2.webp"
+        },
+        {
+          "title": "Check what the boss can see",
+          "text": "The sightline diagram shows the boss’s starting view. It helps explain how exposure changes with the player’s opening position.",
+          "image": "isometric-tactical-rpg-arena-3.webp"
+        },
+        {
+          "title": "Test the playable blockout",
+          "text": "I built the arena in Unity to check scale, readability and camera composition, then refined the encounter through playtesting and feedback.",
+          "image": "arena-isometric-render.png",
+          "caption": "Playable arena blockout in Unity 6"
+        }
+      ]
+    }
   },
   {
     "slug": "le-fantome-decleau",
@@ -90,7 +117,28 @@
       "url": "https://docs.google.com/document/d/18FYQSDD1cOrlVTLIpbjQWpidl8nvTaaL_H3noeFV1RQ/edit?usp=sharing"
     },
     "summaryRole": "Carefully crafted the core loop and gameplay mechanics of light and dark, creating levels and puzzles design that supported those two core ideas. I also worked closely with the Narrative Designer to create an engaging environmental storytelling.",
-    "engine": "Unity 6"
+    "engine": "Unity 6",
+    "featuredOnHome": true,
+    "designProcess": {
+      "title": "Teaching through exploration",
+      "steps": [
+        {
+          "title": "Introduce light and darkness",
+          "text": "Light and darkness are the basis for the two core mechanics. The puzzles give players opportunities to learn how each one changes their interaction with the environment.",
+          "image": "le-fantome-decleau-1.webp"
+        },
+        {
+          "title": "Add a tutorial area after playtesting",
+          "text": "After playtesting, we added a tutorial area to introduce the mechanics before players entered the open map. This gave us a dedicated space to pace the introduction before asking players to apply what they had learned while exploring.",
+          "image": "le-fantome-decleau-3.webp"
+        },
+        {
+          "title": "Open up the first area",
+          "text": "The first area shows how the design moves from introducing the mechanics to letting players explore a wider space and discover puzzles at their own pace.",
+          "image": "le-fantome-decleau-2.webp"
+        }
+      ]
+    }
   },
   {
     "slug": "innsaga",

@@ -26,21 +26,25 @@ function PageTitle({ title }) {
 function Home() {
   return <>
     <PageTitle />
-    <section className="hero">
-      <p className="role">Vittorio Lambiase</p>
-      <h1>Gameplay &amp;<br />Level Design</h1>
+    <section className="home-intro">
+      <h1>Vittorio Lambiase</h1>
+      <p className="home-role">Gameplay &amp; Level Designer</p>
+      <p>I design levels, puzzles and gameplay systems, then refine them through playtesting.</p>
     </section>
     <section aria-labelledby="work-title">
-      <h2 id="work-title">Selected work</h2>
+      <h2 id="work-title" className="work-title">Selected work</h2>
       <div className="projects">
-        {projects.map((project) => <article className="card" key={project.slug}>
+        {projects.map((project) => <article
+          className={project.featuredOnHome ? 'card card-featured' : 'card'}
+          key={project.slug}
+        >
           <Link to={`/portfolio/${project.slug}`}>
             <img src={asset(project.cover)} alt="" />
             <div className="card-content">
               <h3>{project.title}</h3>
               <p className="card-summary"><strong>My role</strong> {project.summaryRole}</p>
               <p className="card-engine"><strong>Engine</strong> {project.engine}</p>
-              <span className="action">View project <span aria-hidden="true">→</span></span>
+              <span className="action">{project.designProcess ? 'View case study' : 'View project'} <span aria-hidden="true">→</span></span>
             </div>
           </Link>
         </article>)}
@@ -53,6 +57,34 @@ function TextBlocks({ blocks }) {
   return blocks.map((block, index) => Array.isArray(block)
     ? <ul key={index}>{block.map((item) => <li key={item}>{item}</li>)}</ul>
     : <p key={index}>{block}</p>);
+}
+
+function ProjectFigure({ file, url, caption, title, index }) {
+  const source = file ? asset(file) : url;
+  return <figure>
+    <a href={source} target="_blank" rel="noreferrer">
+      <img src={source} alt={caption || `${title} project image ${index + 1}`} loading="lazy" />
+    </a>
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>;
+}
+
+function DesignProcess({ process, project }) {
+  return <section className="design-process" aria-labelledby="process-title">
+    <h2 id="process-title">{process.title}</h2>
+    {process.steps.map((step, index) => <div className="process-step" key={step.title}>
+      <div className="process-copy">
+        <h3>{step.title}</h3>
+        <p>{step.text}</p>
+      </div>
+      <ProjectFigure
+        file={step.image}
+        caption={step.caption || project.media.find(({ file }) => file === step.image)?.caption}
+        title={project.title}
+        index={index}
+      />
+    </div>)}
+  </section>;
 }
 
 function Project() {
@@ -93,6 +125,7 @@ function Project() {
     {project.designDocument && <a className="document-link" href={project.designDocument.url}>
       {project.designDocument.label} <span aria-hidden="true">↗</span>
     </a>}
+    {project.designProcess && <DesignProcess process={project.designProcess} project={project} />}
     {!!project.links.length && <section className="project-download" aria-labelledby="download-title">
       <h2 id="download-title">Get the game</h2>
       <div className="project-links">
@@ -101,19 +134,15 @@ function Project() {
         </a>)}
       </div>
     </section>}
-    {!!project.media.length && <section aria-labelledby="gallery">
+    {!project.designProcess && !!project.media.length && <section aria-labelledby="gallery">
       <h2 id="gallery">Project gallery</h2>
       <div className="gallery">
-        {project.media.map((image, index) => {
-          const url = image.file ? asset(image.file) : image.url;
-          const label = image.caption || `${project.title} project image ${index + 1}`;
-          return <figure key={url}>
-            <a href={url} target="_blank" rel="noreferrer">
-              <img src={url} alt={label} loading="lazy" />
-            </a>
-            {image.caption && <figcaption>{image.caption}</figcaption>}
-          </figure>;
-        })}
+        {project.media.map((image, index) => <ProjectFigure
+          {...image}
+          title={project.title}
+          index={index}
+          key={image.file || image.url}
+        />)}
       </div>
     </section>}
 
