@@ -73,9 +73,9 @@ h1, h2, h3, .brand {
 }
 .card-featured:has(> a[href$="/le-fantome-decleau"]),
 .case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) {
-  --accent: #55ddff;
-  --project-light: #78cdd7;
-  --project-tint: #12292f;
+  --accent: #b6f44a;
+  --project-light: #a3e92e;
+  --project-tint: #202c13;
 }
 .card-featured:has(> a[href$="/isometric-tactical-rpg-arena"]),
 .card-featured:has(> a[href$="/le-fantome-decleau"]) {
@@ -86,7 +86,6 @@ h1, h2, h3, .brand {
 }
 .case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-featured-image,
 .case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .trailer iframe {
-  box-shadow: 0 0 2.5rem color-mix(in srgb, var(--project-light) 26%, transparent);
   border-color: color-mix(in srgb, var(--project-light) 46%, var(--border));
 }
 .card .action > span { display: inline-block; }
@@ -110,65 +109,51 @@ h1, h2, h3, .brand {
   --accent: #ff719e;
 }
 
-/* Decorative motifs sit behind the media and fade towards the page edges. */
-.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media,
-.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .project-intro-media {
+/* Repeated linework in the outside gutters, fading vertically. */
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]),
+.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) {
   position: relative;
-  isolation: isolate;
 }
-.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media::before,
-.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media::after,
-.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .project-intro-media::before,
-.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .project-intro-media::after {
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) {
+  --edge-pattern:
+    repeating-linear-gradient(30deg, transparent 0 17px, currentColor 17px 18px),
+    repeating-linear-gradient(-30deg, transparent 0 17px, currentColor 17px 18px);
+}
+.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) {
+  --edge-pattern:
+    radial-gradient(ellipse 26px 42px at 100% 0, transparent 94%, currentColor 96% 98%, transparent 100%) 0 0 / 52px 84px,
+    radial-gradient(ellipse 26px 42px at 0 100%, transparent 94%, currentColor 96% 98%, transparent 100%) 26px 0 / 52px 84px;
+}
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"])::before,
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"])::after,
+.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"])::before,
+.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"])::after {
   content: "";
   position: absolute;
-  z-index: -1;
+  top: 1.5rem;
+  width: clamp(.45rem, calc((100vw - 100%) / 2 - 1rem), 7rem);
+  height: min(76rem, 85%);
+  color: color-mix(in srgb, var(--accent) 38%, transparent);
+  background: var(--edge-pattern);
+  mask-image: linear-gradient(to bottom, #000 5%, transparent 100%);
   pointer-events: none;
 }
-.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media::before,
-.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media::after {
-  width: clamp(4.5rem, 12vw, 10rem);
-  aspect-ratio: 1;
-  background:
-    repeating-linear-gradient(30deg, transparent 0 21px, #ae9dff55 21px 22px),
-    repeating-linear-gradient(-30deg, transparent 0 21px, #ae9dff55 21px 22px),
-    radial-gradient(ellipse, #776cf060, transparent 72%);
-  mask-image: radial-gradient(ellipse, #000 12%, transparent 72%);
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"])::before,
+.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"])::before {
+  left: calc((100% - 100vw) / 2 + .75rem);
 }
-.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media::before {
-  inset: 17% auto auto 0;
-}
-.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media::after {
-  inset: auto 0 9% auto;
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"])::after,
+.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"])::after {
+  right: calc((100% - 100vw) / 2 + .75rem);
+  transform: scaleX(-1);
   opacity: .65;
 }
-.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .project-intro-media::before,
-.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .project-intro-media::after {
-  width: clamp(5rem, 16vw, 14rem);
-  aspect-ratio: 1 / 1.65;
-  background:
-    radial-gradient(ellipse 53% 19% at 60% 21%, #55ddff42, transparent 76%),
-    radial-gradient(ellipse 47% 22% at 37% 38%, #55ddff56, transparent 78%),
-    radial-gradient(ellipse 59% 24% at 53% 52%, #55ddff3d, transparent 78%),
-    radial-gradient(ellipse 47% 20% at 25% 62%, #2399ca44, transparent 76%);
-  filter: blur(7px);
-}
-.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .project-intro-media::before {
-  inset: 0 auto auto 0;
-}
-.case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .project-intro-media::after {
-  inset: auto 0 4% auto;
-  transform: scaleX(-1);
-  opacity: .55;
-}
-@media (max-width: 900px) {
-  .case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media::before,
-  .case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .project-intro-media::before {
-    top: -2rem;
-    opacity: .78;
-  }
-  .case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media::after,
-  .case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"]) .project-intro-media::after {
-    display: none;
+@media (max-width: 650px) {
+  .case-study:has(.project-featured-image[src$="/arena-isometric-render.png"])::before,
+  .case-study:has(.project-featured-image[src$="/arena-isometric-render.png"])::after,
+  .case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"])::before,
+  .case-study:has(.trailer iframe[src$="/iEEJjo7ekoY"])::after {
+    opacity: .45;
+    height: min(30rem, 50%);
   }
 }
