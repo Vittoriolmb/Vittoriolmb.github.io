@@ -1,0 +1,212 @@
+[
+  {
+    "slug": "isometric-tactical-rpg-arena",
+    "title": "Isometric Tactical RPG Arena",
+    "role": "Level Design · Unity 6",
+    "cover": "isometric-tactical-rpg-arena.png",
+    "overview": [
+      "This is an arena made for a turn-based isometric boss battler set in a ruined Greek temple.",
+      "The arena was designed around strategic positioning, environmental interaction and line-of-sight management, allowing players to manipulate the boss's behaviour instead of relying solely on direct combat."
+    ],
+    "contribution": [
+      "In this personal project, developed in Unity 6, I was responsible for:",
+      [
+        "Designing and iterating on the arena layout through multiple playtesting sessions, refining the encounter based on gameplay feedback and identified edge cases.",
+        "Designing the terrain composition and environmental interactions to support strategic positioning, line-of-sight management and boss manipulation.",
+        "Creating a complete Level Design Document, including gameplay analysis, design goals, iteration process, encounter flow, terrain documentation, visual references and asset specifications.",
+        "Building the final arena as a playable blockout in Unity to validate scale, readability and camera composition."
+      ]
+    ],
+    "media": [
+      {
+        "url": "https://sites.google.com/sitesv-images-rt/APXyLQfRmXl5urhs1NgF4zXEBYrZgIS9AiUrqT9WM9UAKIps2ph0h5X3Za0p3xPe8H5pEH1cEtgjt25vJs3LWwgyKUk5m43LTJ38dcv53azH7UEtqAiY5uBuygTUHOag0kLU70TLCdAsqnM6f2DYmft4CM2tcrx_R8989JnSp4HgLWEDRiIigsEesUwMvJZa=w1280",
+        "caption": "2D map layout"
+      },
+      {
+        "url": "https://sites.google.com/sitesv-images-rt/APXyLQcvMHUffoFayQadePUqQUSeENG5WEc2HWMQcpx85sD7XTokN5DEw1IHtcWIqXSECle73cf_GKA5U4JsOeM6-MamwqTCWoUkvLDjPDr60KqNc9-qzIsIj2XKA8oGv3okHgPJ0Hp3_4L1YhWrWUhsC3ensFuCrIxfU8DRmVbR7PXoti9yjn8KoCz4TmU_jvOjMDxeu7nbeS4jVdwX0BEiJW6xQoa7yw0TYdJnmSLLxQs=w1280",
+        "caption": "The arena \"safe zones\" color-coded"
+      },
+      {
+        "caption": "The Boss's initial line of sight",
+        "file": "isometric-tactical-rpg-arena-3.webp"
+      },
+      {
+        "caption": "",
+        "file": "isometric-tactical-rpg-arena-4.webp"
+      }
+    ],
+    "links": [
+      {
+        "label": "Level Design Document",
+        "url": "https://drive.google.com/file/d/1Xf-hPykJadHQIFkzgtUJ9mIVwRoBRclw/view?usp=sharing"
+      }
+    ]
+  },
+  {
+    "slug": "le-fantome-decleau",
+    "title": "Le Fantome D'Ecleau",
+    "role": "Level & Puzzle Design · Unity",
+    "cover": "le-fantome-decleau.jpg",
+    "overview": [
+      "Le Fantôme d’Écleau is an open-map puzzle exploration game inspired by \"Metroidbrania\" style design, where player knowledge becomes a core gameplay mechanic.",
+      "The story is set in a buried city that collapsed underground after a civil war. The player takes on the role of a young woman searching for her missing brother, navigating through the ruins of a society torn apart by ideological conflict.",
+      "The game presents narrative parallels between the protagonist’s past and the history of the city, gradually revealed through exploration and environmental storytelling. It is aimed at a young adult audience and features a dark, introspective tone."
+    ],
+    "contribution": [],
+    "media": [
+      {
+        "url": "https://sites.google.com/sitesv-images-rt/APXyLQcP7oYEwDAGqiQZfzbDr79iKzM_YgfLxzXLx2JUrHHiTddRkE2uZJiOgjwdlLDHA7Ldh8Hn4dZIQQDnIs7Ys9RUDeapvYMiq6XLP7vCju3JCVK1dpafxabzUTJoDwhj6TJRNYmNVdoqRsuq_wTW4Wt_EsWw9XMMbLo2e8vjZpzcjKgjpADgXIMoRF0n0grYxlc-kR0hWM9vyNgaj_LSIgm0uqjB5QO_mn1ukA=w1280",
+        "caption": ""
+      },
+      {
+        "url": "https://sites.google.com/sitesv-images-rt/APXyLQfliAm0OOBzEQAQlJktIfv1l8mLC6ZiVAy6U91E2n9Ovh9XyF8vxH_CpoFICtguu01zoCSxI9GzXXIe-HVVD1Q6EFSQqpJDxsk_wKMjLyppE8FK7fv3pSqgRaOgoktlfYEzOSBunENBua2YKUjtUZ0fgTyHim8-Ga1lEpRegnJ4tViOsvGOatIht5dBGiMZtYMA_FcodqJaxJkvABhKlDwTEd5CL3-Wi2oG-onVHJs=w1280",
+        "caption": "Zoomed out view of the first area"
+      },
+      {
+        "caption": "Detailed Level Design of the tutorial zone",
+        "file": "le-fantome-decleau-3.webp"
+      },
+      {
+        "caption": "",
+        "file": "le-fantome-decleau-4.webp"
+      }
+    ],
+    "links": [
+      {
+        "label": "Game Design Document",
+        "url": "https://docs.google.com/document/d/18FYQSDD1cOrlVTLIpbjQWpidl8nvTaaL_H3noeFV1RQ/edit?usp=sharing"
+      },
+      {
+        "label": "Le Fantome D'Ecleau ITCH.IO",
+        "url": "https://eventhorizonschool.itch.io/project-society"
+      }
+    ],
+    "video": "iEEJjo7ekoY"
+  },
+  {
+    "slug": "innsaga",
+    "title": "InnSaga",
+    "role": "Gameplay Design · Unreal Engine",
+    "cover": "innsaga.png",
+    "overview": [
+      "InnSaga is a single-player cooking game where you influence the stories of the characters who visit your inn by serving them a dish of your choice. The goal was to create a cozy, immersive atmosphere that would draw the player into a branching narrative.",
+      "This feeling had to be conveyed not only through the visuals, but also through the gameplay — that’s why we aimed for a diegetic UI and intuitive mechanics that felt natural and intuitive."
+    ],
+    "contribution": [
+      "In this project, developed by a team of students using Unreal Engine, I was responsible for:",
+      [
+        "Designing all gameplay mechanics, with a particular focus on the cooking system",
+        "Balancing the experience through external playtesting sessions, including feedback gathered from public events where the game was showcased",
+        "Co-writing the Game Design Document and clearly documented core systems using spreadsheets and diagrams to support team communication and iteration",
+        "I also helped design a diegetic UI, aiming to reduce visual clutter and enhance player immersion"
+      ]
+    ],
+    "media": [
+      {
+        "caption": "Screenshot of some recipes i made",
+        "file": "innsaga-1.webp"
+      },
+      {
+        "url": "https://sites.google.com/sitesv-images-rt/APXyLQc9pfTHP51uEckYY1KGwqX0NJeimYBzYqhsB9RbgmNkOtWlzt_w33PiMI1Vu6o2XK11K4mFVhRNmgh6owxmNBc533ecC8xem-T9DPf-7ZHaGPj-238i9apoM8zVFvEuZLeOTfxvAz_OqObKKlidQSw7TiuCqlWVy845fY3_pWb7rgeMeq1I348TRnKufbGFXzLEcVU_n-FI0qTxRHelP_vVgfn8jkigRN57e7Dt=w1280",
+        "caption": "All the possible actions between ingredients and processing systems"
+      },
+      {
+        "url": "https://sites.google.com/sitesv-images-rt/APXyLQfCOMa5pa0SIYzlV8YECDiL1J07BmDB2xTX4kdMmz3PvXvLq7Ox_jXvVBrhJDRXNpVu3igJCIvRV_Z2uyHl-5rFir-WsaErmd9NXRusUGt6M7Y6TFlfFdMy_IcqyevwiWmOS91yoQbwM39UETJmSiO9JbWmu1iAJxBZbshHCcAvtQVac3t_KH9rDSZ7lCoIK6sds1Aew9CXFPLvA3AR2VGPW2AkUCYwcpVq_BOIbZk=w1280",
+        "caption": "The player cooking area"
+      },
+      {
+        "url": "https://sites.google.com/sitesv-images-rt/APXyLQdqInGunaPZ0kGYUmTmo_isO1eN_7o-w749y8RveHUFURkweXd4rSdXLJy7Pi5V9YwOgLsra3HQsstXzvY1Luw2HcKoZis3PpLqZNR_LLsoJ1Iuh2PbbCeK9dHT8v62LUoaz2WFVTudZ0gc_bXV1A1tO9AmgzEbRNMPzdrhoF8dIcif36jXDolHYHWzO9hH5kj4Io1R9KH1Tgx-f7ocr60wnvI7KLTEW-aBaiu-=w1280",
+        "caption": "All the available ingredients"
+      },
+      {
+        "url": "https://sites.google.com/sitesv-images-rt/APXyLQeiNZb_t5YxRiTgqIpj7u6VS_3u3fXKB3Nk5UcFD_5JYBDtDagtnXLDf9rTMFfwD_tVVhoEcPFqNLMkuV1emDJEawKD5TT0eTEm9LTvg5IUe3tKJ_7W1VMyt-02awQtDqYkTKP1J3DzJF818LjijPLvkBm9eGxKL6mRGiV_2lDj3zcFSGqAuz0nN7NM=w1280",
+        "caption": ""
+      }
+    ],
+    "links": [
+      {
+        "label": "Game Design Document",
+        "url": "https://docs.google.com/document/d/10r36oHcMl06duLODjSvHy8dTgDpUIPHXx4zdLp3HYXY/edit?usp=sharing"
+      },
+      {
+        "label": "InnSaga ITCH.IO",
+        "url": "https://eventhorizonschool.itch.io/innsaga"
+      }
+    ],
+    "video": "DT-SwXcJyGc"
+  },
+  {
+    "slug": "chrysalis",
+    "title": "Chrysalis",
+    "role": "Gameplay & Level Design · Unity",
+    "cover": "chrysalis.jpg",
+    "overview": [
+      "Chrysalis is a short indie game that mixes puzzle-solving and combat. You play as a mysterious cloaked figure wearing a tribal mask, exploring a series of islands that act as levels. Each island features a unique theme, aesthetic, and different puzzles to solve. The main mechanic is the ability to switch to an alternate “spirit” view, revealing hidden objects and interactions. This allows you to overcome obstacles that are invisible in the normal world."
+    ],
+    "contribution": [
+      "This project was developed by a team of students using Unity. I was responsible for:",
+      [
+        "Designing and implementing the core gameplay mechanics, including the spirit mode",
+        "Defining the core gameplay loop focused on exploration and puzzle-solving",
+        "Designing the level layout and challenges of the final island",
+        "Contributing to the overall player experience through environmental interactions and pacing"
+      ],
+      "Both the gameplay systems and level design were built to support the game’s focus on perception and discovery, encouraging players to switch perspectives and uncover hidden elements."
+    ],
+    "media": [
+      {
+        "url": "https://sites.google.com/sitesv-images-rt/APXyLQd4SP5Xe2XHTLsAM-JotFijJIdJ17KVPrQ8spzzkMH8lxa7rkye_Jwh7eUO7RorD_YrEuAiquSK5r4xRtmpndQfDjcqGUmRJw0X-5r3GJoNd7RKZwqrw5God1zW2tP2uGZ7gKHjU98mjzEZxNGjJRREz_9tajehTx5_buxsS9b-76I_7e9Fj32UFGtZ4upxxJaOmeLzoY19teHlitnxSfUQultAW5yrRavRahnqeN0=w1280",
+        "caption": ""
+      },
+      {
+        "url": "https://sites.google.com/sitesv-images-rt/APXyLQeEt-lHEo4326s48vF7EJ4GFsyT7PrI3qC6I3F-xfKibFFNWILTDsaqebtUsR5AWZaoY28-usUVxTHWqd9dEBQXfWe3wzlpseh63qtl9kiWexyY9p2JTo0o85VEmtkDa-hWvUKmBGrlaK7bI67oiqFkhSifjP3ThfUDbxvS45yEsAitaEY-3tE9SpY_wed-1zfby1cjvt5FHY21KkxAs9futDF1T46M_39rHgCF=w1280",
+        "caption": ""
+      },
+      {
+        "url": "https://sites.google.com/sitesv-images-rt/APXyLQeiNZb_t5YxRiTgqIpj7u6VS_3u3fXKB3Nk5UcFD_5JYBDtDagtnXLDf9rTMFfwD_tVVhoEcPFqNLMkuV1emDJEawKD5TT0eTEm9LTvg5IUe3tKJ_7W1VMyt-02awQtDqYkTKP1J3DzJF818LjijPLvkBm9eGxKL6mRGiV_2lDj3zcFSGqAuz0nN7NM=w1280",
+        "caption": ""
+      }
+    ],
+    "links": [
+      {
+        "label": "Chrysalis ITCH.IO",
+        "url": "https://mystic-flood-studio.itch.io/chrysalis"
+      }
+    ]
+  },
+  {
+    "slug": "the-secret-weapon",
+    "title": "The Secret Weapon",
+    "role": "Game Design · Unity",
+    "cover": "the-secret-weapon.jpg",
+    "overview": [
+      "The Secret Weapon is a chaotic multiplayer card game created during the Global Game Jam 2024, inspired by titles like Cards Against Humanity and Dixit. In each round, one player acts as the Master, who selects a prompt from three random phrases. The other players must respond by playing the funniest card from their hand. The Master then chooses the card they find the most amusing, awarding a point to the player who played it. The first player to reach 5 points wins.",
+      "The game is currently in an unfinished state and would benefit from further polish and iteration. My team and I are considering picking it back up to bring it to completion."
+    ],
+    "contribution": [
+      "This project was developed during a game jam, where we had to make quick design decisions under time pressure while working within the theme \"Make Me Laugh\", which was intentionally broad and open to interpretation.",
+      "Despite the constraints, we managed to build a working prototype with a solid gameplay loop and strong comedic potential. The project received positive feedback, which led us to publish the game on Steam.",
+      "As a designer, I contributed to defining the core mechanics, writing card prompts, and ensuring the gameplay remained humorous and engaging across different player dynamics."
+    ],
+    "media": [
+      {
+        "url": "https://sites.google.com/sitesv-images-rt/APXyLQfsMQ14AXWlE5dkLi6VQr0CrTpPKKYlZy7-6JoayWrakPcVZl9wxcA-leViJFK7DoJa_6MzE0OunRrhXaH1S0zq-QDbetnONZb8d-xmD8LcyXT936Q5GOXdOtYih0xvfkGg-mii60mkdybnzSs1kJxu_MruNV89LfXXBvaa0jny9kj9mIVsKBwKfIFLkgAgfu_CooPuTvQOWXMYhakNZjiCwqNMkLpWtC4YhQ=w1280",
+        "caption": ""
+      },
+      {
+        "url": "https://sites.google.com/sitesv-images-rt/APXyLQfNIz4D-lic4FiXVJ3nH2teOAjx3Y7MTpPNraI7f0hdBc5vYvfjdIst9ZUTyjJXpp3oDm9HMM8u_ueX_2E6xVhkTncj_NyRFKDJUIbesVl_4HjkdBkZCUNB7huR0ewc_v54p-ZopMU0DtsQovSsPtvBa-9RCDjIyPjEdwbBajtpnOrQUI2CEP1CXw0FJFAH8lDSpRpc1ZOz2hy3ncyVWm5LWmXjaTMXfaChc12UCaY=w1280",
+        "caption": ""
+      },
+      {
+        "caption": "",
+        "file": "the-secret-weapon-3.webp"
+      }
+    ],
+    "links": [
+      {
+        "label": "The Secret Weapon: STEAM",
+        "url": "https://store.steampowered.com/app/2818390/The_Secret_Weapon/"
+      }
+    ]
+  }
+]

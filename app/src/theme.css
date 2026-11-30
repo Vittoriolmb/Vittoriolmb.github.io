@@ -1,0 +1,13 @@
+:root {
+  color-scheme: dark;
+  --background: #101010;
+  --surface: #191817;
+  --border: #3e332c;
+  --foreground: #faf5ee;
+  --muted: #c9c0b8;
+  --accent: #ff8c42;
+  --max-width: 1120px;
+  --radius: 14px;
+  --font-body: system-ui, sans-serif;
+  --font-meta: ui-monospace, monospace;
+}
