@@ -113,6 +113,7 @@ function addAboutSection() {
   download.download = 'Vittorio_Lambiase_CV.pdf';
 
   cv.querySelector('button').addEventListener('click', () => cv.close());
+  closeOnBackdrop(cv);
   cv.addEventListener('close', () => opener.focus({ preventScroll: true }));
   opener.addEventListener('click', () => {
     const content = cv.querySelector('.cv-content');
@@ -156,18 +157,22 @@ function enhanceProject() {
   }
 }
 
-function createViewer() {
-  const dialog = document.createElement('dialog');
-  dialog.className = 'map-viewer';
-  dialog.setAttribute('aria-label', 'Enlarged project image');
-  dialog.innerHTML = '<button type="button" autofocus>Close image</button><img alt=""><p></p>';
-  dialog.querySelector('button').addEventListener('click', () => dialog.close());
+function closeOnBackdrop(dialog) {
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const bounds = dialog.getBoundingClientRect();
     if (event.clientX < bounds.left || event.clientX > bounds.right ||
         event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
+}
+
+function createViewer() {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'map-viewer';
+  dialog.setAttribute('aria-label', 'Enlarged project image');
+  dialog.innerHTML = '<button type="button" autofocus>Close image</button><img alt=""><p></p>';
+  dialog.querySelector('button').addEventListener('click', () => dialog.close());
+  closeOnBackdrop(dialog);
   dialog.addEventListener('close', () => {
     trigger?.focus({ preventScroll: true });
     trigger = undefined;
