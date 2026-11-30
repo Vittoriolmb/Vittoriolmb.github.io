@@ -192,7 +192,45 @@ function updateFantomeCard() {
   }
 }
 
+const homeTileLayout = [
+  [-2, 2, 18, 'wall'],
+  [15, 20, 4, 'outline'],
+  [22, 6, 8, 'solid'],
+  [34, 20, 6, 'outline'],
+  [48, 3, 10, 'outline'],
+  [53, 26, 20, 'wall'],
+  [64, 46, 5, 'outline'],
+  [75, 12, 6, 'outline'],
+  [87, 30, 20, 'wall'],
+  [97, 7, 7, 'solid'],
+  [5, 65, 8, 'outline'],
+  [43, 74, 5, 'outline'],
+  [52, 65, 10, 'solid'],
+  [68, 72, 12, 'wall'],
+  [78, 82, 5, 'outline'],
+  [93, 66, 9, 'solid'],
+];
+
+function addHomeTiles() {
+  const intro = root.querySelector('.home-intro');
+  if (!intro || intro.querySelector('.home-tiles')) return;
+
+  const background = document.createElement('div');
+  background.className = 'home-tiles';
+  background.setAttribute('aria-hidden', 'true');
+  for (const [x, y, width, variant] of homeTileLayout) {
+    const tile = document.createElement('span');
+    tile.className = 'home-tile home-tile-' + variant;
+    tile.style.setProperty('--tile-x', x + '%');
+    tile.style.setProperty('--tile-y', y + '%');
+    tile.style.setProperty('--tile-width', width + '%');
+    background.append(tile);
+  }
+  intro.prepend(background);
+}
+
 function enhanceProject() {
+  addHomeTiles();
   addProjectMinimap(projectOrder);
   syncMinimap();
   updateFantomeCard();
