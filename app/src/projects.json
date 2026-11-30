@@ -33,7 +33,21 @@
       },
       {
         "caption": "The Boss's initial line of sight",
-        "file": "isometric-tactical-rpg-arena-3.webp"
+        "file": "isometric-tactical-rpg-arena-3.webp",
+        "annotations": [
+          {
+            "x": 49,
+            "y": 43,
+            "title": "Boss’s initial sightline",
+            "text": "The red shading shows the tiles the boss can see at the start of the encounter."
+          },
+          {
+            "x": 17,
+            "y": 8,
+            "title": "Outside the starting sightline",
+            "text": "The unshaded pocket in the upper left gives the player an alternative to crossing the exposed center."
+          }
+        ]
       }
     ],
     "links": [],
@@ -96,7 +110,21 @@
       },
       {
         "caption": "Detailed Level Design of the tutorial zone",
-        "file": "le-fantome-decleau-3.webp"
+        "file": "le-fantome-decleau-3.webp",
+        "annotations": [
+          {
+            "x": 28,
+            "y": 38,
+            "title": "Teach the lightstick",
+            "text": "This tutorial trigger introduces how to shoot the lightstick."
+          },
+          {
+            "x": 35,
+            "y": 51,
+            "title": "Use it on the raised panel",
+            "text": "The raised panel can only be reached with the lightstick, giving the player a reason to use what they just learned."
+          }
+        ]
       }
     ],
     "links": [

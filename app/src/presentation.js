@@ -100,8 +100,43 @@ function addAboutSection() {
   work.after(about);
 }
 
+function addMapAnnotations() {
+  if (!projectOrder) return;
+  const slug = window.location.hash.split('?')[0].split('/').at(-1);
+  const media = projectOrder.find(project => project.slug === slug)?.media;
+  if (!media) return;
+
+  for (const link of root.querySelectorAll('.design-process figure > a')) {
+    const figure = link.closest('figure');
+    const filename = new URL(link.href).pathname.split('/').at(-1);
+    const notes = media.find(image => image.file === filename)?.annotations;
+    if (!notes || figure.querySelector('.map-annotation-list')) continue;
+
+    const list = document.createElement('ol');
+    list.className = 'map-annotation-list';
+    for (const [index, note] of notes.entries()) {
+      const marker = document.createElement('span');
+      marker.className = 'map-annotation-marker';
+      marker.style.left = note.x + '%';
+      marker.style.top = note.y + '%';
+      marker.setAttribute('aria-hidden', 'true');
+      marker.textContent = index + 1;
+      link.append(marker);
+
+      const item = document.createElement('li');
+      const title = document.createElement('strong');
+      title.textContent = note.title;
+      item.append(title, ' ' + note.text);
+      list.append(item);
+    }
+    link.classList.add('annotated-map');
+    figure.append(list);
+  }
+}
+
 function enhanceProject() {
   addAboutSection();
+  addMapAnnotations();
   addCaseIndex();
   addProjectPagination();
   if (typeof window.HTMLDialogElement?.prototype.showModal !== 'function') return;
@@ -167,7 +202,7 @@ if (root) {
     })
     .then(projects => {
       projectOrder = projects;
-      addProjectPagination();
+      enhanceProject();
     })
     .catch(() => {});
 
