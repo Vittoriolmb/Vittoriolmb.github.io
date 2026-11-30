@@ -334,8 +334,55 @@ function addInnSagaDecor() {
   }
 }
 
+const chrysalisIslands = [
+  [-9, 0, 22, 'ledge'],
+  [86, 2, 22, 'ledge'],
+  [11, 19, 13, 'distant'],
+  [77, 14, 14, 'distant'],
+  [-6, 48, 28, 'main'],
+  [79, 45, 28, 'spirit'],
+  [14, 69, 10, 'distant'],
+  [75, 70, 10, 'distant'],
+  [23, 45, 6, 'distant'],
+];
+
+function addChrysalisIslands() {
+  const title = root.querySelector('.case-title');
+  if (!title) return;
+  const existing = title.querySelector('.chrysalis-islands');
+  if (!root.querySelector('.project-featured-image[src$="/chrysalis.jpg"]')) {
+    existing?.remove();
+    return;
+  }
+  if (existing) return;
+
+  const scene = document.createElement('div');
+  scene.className = 'chrysalis-islands';
+  scene.setAttribute('aria-hidden', 'true');
+  for (const [x, y, width, variant] of chrysalisIslands) {
+    const island = document.createElement('span');
+    island.className = 'chrysalis-island chrysalis-island-' + variant;
+    island.style.setProperty('--island-x', x + '%');
+    island.style.setProperty('--island-y', y + '%');
+    island.style.setProperty('--island-width', width + '%');
+    if (variant !== 'ledge') {
+      const totem = document.createElement('i');
+      totem.className = 'chrysalis-totem';
+      island.append(totem);
+      if (variant === 'spirit') {
+        const echo = document.createElement('i');
+        echo.className = 'chrysalis-totem chrysalis-totem-echo';
+        island.append(echo);
+      }
+    }
+    scene.append(island);
+  }
+  title.prepend(scene);
+}
+
 function enhanceProject() {
   addHomeTiles();
+  addChrysalisIslands();
   addInnSagaDecor();
   addArenaSea();
   addFantomeCity();

@@ -352,9 +352,9 @@ main > section[aria-labelledby="work-title"] { position: relative; }
 
 
 /* Repeated Greek columns and overlapping water silhouettes behind the arena title. */
-body:has(.arena-sea, .fantome-city, .innsaga-interior) { overflow-x: clip; }
-.case-title:has(.arena-sea, .fantome-city, .innsaga-interior) { position: relative; isolation: isolate; }
-.arena-sea, .fantome-city, .innsaga-interior {
+body:has(.arena-sea, .fantome-city, .innsaga-interior, .chrysalis-islands) { overflow-x: clip; }
+.case-title:has(.arena-sea, .fantome-city, .innsaga-interior, .chrysalis-islands) { position: relative; isolation: isolate; }
+.arena-sea, .fantome-city, .innsaga-interior, .chrysalis-islands {
   position: absolute;
   z-index: -1;
   top: -6rem;
@@ -443,7 +443,7 @@ body:has(.arena-sea, .fantome-city, .innsaga-interior) { overflow-x: clip; }
   color: color-mix(in srgb, var(--accent) 23%, transparent);
   transform: scaleX(-1);
 }
-.case-study:has(.arena-sea, .fantome-city, .innsaga-interior) .project-intro-media { position: relative; z-index: 1; }
+.case-study:has(.arena-sea, .fantome-city, .innsaga-interior, .chrysalis-islands) .project-intro-media { position: relative; z-index: 1; }
 @media (max-width: 650px) {
   .arena-sea { opacity: .72; }
   .arena-temple { right: 16%; width: 23%; }
@@ -758,4 +758,64 @@ body:has(.arena-sea, .fantome-city, .innsaga-interior) { overflow-x: clip; }
 }
 @media (max-width: 650px) {
   .innsaga-interior { opacity: .73; }
+}
+
+
+/* Chrysalis: faceted floating ledges and plain stone totems. */
+.chrysalis-islands {
+  --rock: color-mix(in srgb, var(--accent) 25%, var(--background));
+  --ledge: color-mix(in srgb, var(--accent) 38%, var(--background));
+  --totem: color-mix(in srgb, var(--accent) 48%, var(--background));
+  height: clamp(24rem, 42vw, 40rem);
+}
+.chrysalis-island {
+  position: absolute;
+  left: var(--island-x);
+  top: var(--island-y);
+  width: var(--island-width);
+  aspect-ratio: 1.55;
+}
+.chrysalis-island::before, .chrysalis-island::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.chrysalis-island::before {
+  background: var(--rock);
+  clip-path: polygon(0 28%, 14% 21%, 42% 18%, 72% 21%, 100% 30%, 87% 48%, 77% 52%,
+    69% 70%, 61% 64%, 51% 99%, 39% 79%, 34% 87%, 23% 60%, 14% 53%);
+}
+.chrysalis-island::after {
+  background: var(--ledge);
+  clip-path: polygon(0 28%, 14% 21%, 42% 18%, 72% 21%, 100% 30%, 76% 34%, 42% 31%, 18% 33%);
+}
+.chrysalis-island-spirit::before { transform: scaleX(-1); }
+.chrysalis-island-distant { opacity: .63; }
+.chrysalis-island-ledge { opacity: .5; }
+
+.chrysalis-totem {
+  position: absolute;
+  z-index: 1;
+  left: 44%;
+  bottom: 76%;
+  width: 15%;
+  height: 39%;
+  background: var(--totem);
+  clip-path: polygon(evenodd,
+    10% 100%, 16% 26%, 0 26%, 0 11%, 20% 11%, 20% 4%, 31% 0, 69% 0,
+    80% 4%, 80% 11%, 100% 11%, 100% 26%, 84% 26%, 90% 100%, 10% 100%,
+    50% 41%, 64% 52%, 50% 64%, 36% 52%, 50% 41%);
+}
+.chrysalis-island-spirit .chrysalis-totem { left: 27%; }
+.chrysalis-island-spirit .chrysalis-totem-echo {
+  left: 43%;
+  opacity: .68;
+  clip-path: polygon(evenodd,
+    10% 100%, 16% 26%, 0 26%, 0 11%, 20% 11%, 20% 4%, 31% 0, 69% 0,
+    80% 4%, 80% 11%, 100% 11%, 100% 26%, 84% 26%, 90% 100%, 10% 100%,
+    16% 96%, 22% 23%, 6% 23%, 6% 14%, 26% 14%, 26% 6%, 34% 3%, 66% 3%,
+    74% 6%, 74% 14%, 94% 14%, 94% 23%, 78% 23%, 84% 96%, 16% 96%);
+}
+@media (max-width: 650px) {
+  .chrysalis-islands { opacity: .7; }
 }
