@@ -637,7 +637,11 @@ body:has(.arena-sea, .fantome-city, .innsaga-scene) { overflow-x: clip; }
 }
 
 .trailer:has(.innsaga-fire) { position: relative; isolation: isolate; }
-.trailer:has(.innsaga-fire) iframe { position: relative; z-index: 1; }
+.trailer:has(.innsaga-fire) iframe {
+  position: relative;
+  z-index: 1;
+  background: var(--background);
+}
 .innsaga-fire { position: absolute; inset: 0; pointer-events: none; }
 .innsaga-fire-cluster {
   position: absolute;
@@ -646,8 +650,34 @@ body:has(.arena-sea, .fantome-city, .innsaga-scene) { overflow-x: clip; }
   color: var(--accent);
   transform-origin: 50% 100%;
 }
-.innsaga-fire-top-left { top: 1px; left: 0; transform: translate(-31%, -100%); }
-.innsaga-fire-top-right { top: 1px; right: 0; transform: translate(32%, -100%); }
+.innsaga-fire-top-left, .innsaga-fire-top-right {
+  top: calc(var(--radius) + 4px);
+  width: clamp(2.4rem, 6vw, 5.2rem);
+}
+.innsaga-fire-top-left { left: 0; transform: translate(-24%, -100%); }
+.innsaga-fire-top-right { right: 0; transform: translate(25%, -100%); }
+
+.innsaga-fire-upper-left, .innsaga-fire-upper-right, .innsaga-fire-upper-edge {
+  top: 3px;
+  width: clamp(1.05rem, 2.5vw, 2.1rem);
+  transform: translate(-50%, -100%);
+}
+.innsaga-fire-upper-left { left: 19%; }
+.innsaga-fire-upper-right { left: 73%; }
+.innsaga-fire-upper-edge { left: 86%; width: clamp(.85rem, 1.8vw, 1.55rem); transform: translate(-50%, -100%) scaleX(-1); }
+.innsaga-fire-upper-left .innsaga-flame, .innsaga-fire-upper-edge .innsaga-flame {
+  clip-path: polygon(0 100%, 16% 86%, 20% 68%, 29% 56%, 39% 39%, 39% 25%, 33% 10%,
+    49% 19%, 60% 36%, 58% 52%, 54% 66%, 65% 77%, 69% 65%, 80% 56%, 77% 71%,
+    86% 85%, 100% 100%);
+}
+.innsaga-fire-upper-right .innsaga-flame {
+  clip-path: polygon(0 100%, 14% 88%, 25% 72%, 26% 57%, 19% 46%, 34% 50%, 44% 64%,
+    53% 71%, 62% 55%, 61% 40%, 68% 23%, 82% 10%, 77% 28%, 79% 45%, 86% 60%,
+    91% 79%, 100% 100%);
+}
+.innsaga-fire-upper-left .innsaga-ember:last-child,
+.innsaga-fire-upper-right .innsaga-ember:last-child,
+.innsaga-fire-upper-edge .innsaga-ember:last-child { display: none; }
 .innsaga-fire-side-left {
   top: 34%;
   left: 1px;

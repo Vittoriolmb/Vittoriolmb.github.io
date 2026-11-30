@@ -320,7 +320,7 @@ function addInnSagaDecor() {
     const frame = document.createElement('div');
     frame.className = 'innsaga-fire';
     frame.setAttribute('aria-hidden', 'true');
-    for (const position of ['top-left', 'top-right', 'side-left', 'side-right']) {
+    for (const position of ['top-left', 'top-right', 'side-left', 'side-right', 'upper-left', 'upper-right', 'upper-edge']) {
       const cluster = document.createElement('span');
       cluster.className = 'innsaga-fire-cluster innsaga-fire-' + position;
       cluster.innerHTML = '<i class="innsaga-flame"></i><i class="innsaga-ember"></i><i class="innsaga-ember"></i>';
