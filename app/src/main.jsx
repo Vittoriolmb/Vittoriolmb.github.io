@@ -4,6 +4,8 @@ import { HashRouter, Link, Route, Routes, useLocation, useParams } from 'react-r
 import projects from './projects.json';
 import './theme.css';
 import './site.css';
+import './presentation.css';
+import './presentation.js';
 
 const assets = import.meta.glob('../../assets/*.{png,jpg,webp}', {
   eager: true,

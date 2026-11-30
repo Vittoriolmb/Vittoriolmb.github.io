@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root { --font-body: Inter, system-ui, sans-serif; }
+h1, h2, h3, .brand {
+  font-family: 'Barlow Semi Condensed', system-ui, sans-serif;
+  letter-spacing: -.015em;
+}
+@media (min-width: 651px) {
+  .card-featured > a[href$="/le-fantome-decleau"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+  .card-featured > a[href$="/le-fantome-decleau"] > img { grid-area: 1 / 2; }
+  .card-featured > a[href$="/le-fantome-decleau"] > .card-content { grid-area: 1 / 1; }
+  .design-process .process-step {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+  }
+}
+.case-index {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .45rem 1.15rem;
+  padding: .8rem 0 0;
+}
+.case-index button, .map-viewer button {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.case-index button { padding: .3rem .25rem; }
+.case-index button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.case-study h2 { scroll-margin-top: 2rem; }
+.design-process figure a[data-map-viewer] { cursor: zoom-in; }
+.map-viewer {
+  width: min(94vw, 1280px);
+  max-height: 94dvh;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--foreground);
+}
+.map-viewer::backdrop { background: rgb(0 0 0 / .85); }
+.map-viewer button { display: block; margin: 0 0 .65rem auto; padding: .35rem .6rem; }
+.map-viewer img { display: block; width: 100%; max-height: 76dvh; object-fit: contain; }
+.map-viewer p { margin: .55rem 0 0; color: var(--muted); text-align: center; }
