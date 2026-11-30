@@ -352,10 +352,9 @@ main > section[aria-labelledby="work-title"] { position: relative; }
 
 
 /* Repeated Greek columns and overlapping water silhouettes behind the arena title. */
-body:has(.arena-sea) { overflow-x: clip; }
-.case-title:has(.arena-sea) { position: relative; isolation: isolate; }
-.arena-sea {
-  --ruin-ink: color-mix(in srgb, var(--accent) 35%, transparent);
+body:has(.arena-sea, .fantome-city) { overflow-x: clip; }
+.case-title:has(.arena-sea, .fantome-city) { position: relative; isolation: isolate; }
+.arena-sea, .fantome-city {
   position: absolute;
   z-index: -1;
   top: -6rem;
@@ -365,8 +364,13 @@ body:has(.arena-sea) { overflow-x: clip; }
   transform: translateX(-50%);
   overflow: clip;
   pointer-events: none;
-  mask-image: linear-gradient(to bottom, #000 0%, #000b 50%, transparent 98%);
+  /* Fade toward the media and keep the middle of every project hero clear. */
+  mask-image:
+    linear-gradient(to bottom, #000 0%, #000b 50%, transparent 98%),
+    linear-gradient(to right, #000 0 16%, transparent 36% 64%, #000 84% 100%);
+  mask-composite: intersect;
 }
+.arena-sea { --ruin-ink: color-mix(in srgb, var(--accent) 35%, transparent); }
 .arena-pillar {
   position: absolute;
   top: var(--pillar-y);
@@ -439,7 +443,7 @@ body:has(.arena-sea) { overflow-x: clip; }
   color: color-mix(in srgb, var(--accent) 23%, transparent);
   transform: scaleX(-1);
 }
-.case-study:has(.arena-sea) .project-intro-media { position: relative; z-index: 1; }
+.case-study:has(.arena-sea, .fantome-city) .project-intro-media { position: relative; z-index: 1; }
 @media (max-width: 650px) {
   .arena-sea { opacity: .72; }
   .arena-temple { right: 16%; width: 23%; }
@@ -457,3 +461,80 @@ body:has(.arena-sea) { overflow-x: clip; }
   }
 }
 
+
+
+.fantome-city { --pipe-ink: color-mix(in srgb, var(--accent) 28%, transparent); }
+.fantome-pipe {
+  position: absolute;
+  width: 23%;
+  height: 56%;
+  border: clamp(1.15rem, 3.8vw, 4rem) solid var(--pipe-ink);
+  border-top: 0;
+  border-right: 0;
+  border-bottom-left-radius: clamp(2rem, 8vw, 9rem);
+}
+.fantome-pipe::before, .fantome-pipe::after {
+  content: "";
+  position: absolute;
+  background: color-mix(in srgb, var(--accent) 38%, var(--background));
+}
+.fantome-pipe::before {
+  top: 21%;
+  left: calc(-1 * clamp(1.4rem, 4.2vw, 4.4rem));
+  width: clamp(1.65rem, 4.5vw, 4.75rem);
+  height: .5rem;
+}
+.fantome-pipe::after {
+  right: 12%;
+  bottom: calc(-1 * clamp(1.4rem, 4.2vw, 4.4rem));
+  width: .55rem;
+  height: clamp(1.65rem, 4.5vw, 4.75rem);
+}
+.fantome-pipe-left { left: -3%; top: -9%; }
+.fantome-pipe-right { right: -3%; top: 4%; transform: rotate(180deg); }
+.fantome-pipe-distant { right: 10%; top: 0; width: 17%; height: 39%; opacity: .46; transform: scaleX(-1); }
+.fantome-lamp {
+  position: absolute;
+  top: 14%;
+  left: 13%;
+  width: clamp(1.75rem, 4.3vw, 4rem);
+  height: .95rem;
+  border-radius: 80% 80% 15% 15%;
+  background: color-mix(in srgb, var(--accent) 65%, var(--background));
+}
+.fantome-lamp::before {
+  content: "";
+  position: absolute;
+  right: 50%;
+  bottom: 80%;
+  width: clamp(2rem, 7vw, 7rem);
+  height: 1.1rem;
+  border: .3rem solid var(--pipe-ink);
+  border-bottom: 0;
+  border-radius: .6rem .65rem 0 0;
+}
+.fantome-lamp::after {
+  content: "";
+  position: absolute;
+  left: -25%;
+  top: 100%;
+  width: min(27vw, 28rem);
+  height: clamp(7rem, 19vw, 17rem);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--accent) 38%, transparent), transparent);
+  clip-path: polygon(8% 0, 27% 0, 100% 100%, 0 100%);
+}
+.fantome-gas {
+  position: absolute;
+  inset-inline: -4%;
+  height: 50%;
+  background:
+    radial-gradient(ellipse 29% 92% at 17% 100%, currentColor 99%, transparent 100%),
+    radial-gradient(ellipse 25% 63% at 44% 100%, currentColor 99%, transparent 100%),
+    radial-gradient(ellipse 34% 81% at 81% 100%, currentColor 99%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000, #000a 48%, transparent);
+}
+.fantome-gas-back { top: 25%; color: color-mix(in srgb, var(--accent) 14%, transparent); }
+.fantome-gas-front { top: 49%; color: color-mix(in srgb, var(--accent) 22%, transparent); transform: scaleX(-1); }
+@media (max-width: 650px) {
+  .fantome-city { opacity: .75; }
+}

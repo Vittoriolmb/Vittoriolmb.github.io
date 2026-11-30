@@ -268,9 +268,38 @@ function addArenaSea() {
   title.prepend(scene);
 }
 
+function addFantomeCity() {
+  const title = root.querySelector('.case-title');
+  if (!title) return;
+  const existing = title.querySelector('.fantome-city');
+  if (!root.querySelector('.trailer iframe[src$="/iEEJjo7ekoY"]')) {
+    existing?.remove();
+    return;
+  }
+  if (existing) return;
+
+  const city = document.createElement('div');
+  city.className = 'fantome-city';
+  city.setAttribute('aria-hidden', 'true');
+  for (const className of [
+    'fantome-pipe fantome-pipe-left',
+    'fantome-pipe fantome-pipe-right',
+    'fantome-pipe fantome-pipe-distant',
+    'fantome-gas fantome-gas-back',
+    'fantome-lamp',
+    'fantome-gas fantome-gas-front',
+  ]) {
+    const shape = document.createElement('span');
+    shape.className = className;
+    city.append(shape);
+  }
+  title.prepend(city);
+}
+
 function enhanceProject() {
   addHomeTiles();
   addArenaSea();
+  addFantomeCity();
   addProjectMinimap(projectOrder);
   syncMinimap();
   updateFantomeCard();
