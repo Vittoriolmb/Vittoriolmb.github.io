@@ -80,7 +80,28 @@ function addProjectPagination() {
   article.append(nav);
 }
 
+function addAboutSection() {
+  const work = root.querySelector('section[aria-labelledby="work-title"]');
+  const existing = root.querySelector('.home-about');
+  if (!work) {
+    existing?.remove();
+    return;
+  }
+  if (existing) return;
+
+  const about = document.createElement('section');
+  about.className = 'home-about';
+  about.setAttribute('aria-labelledby', 'about-title');
+  about.innerHTML = `
+    <h2 id="about-title">About</h2>
+    <p>I’m Vittorio Lambiase, a gameplay and level designer based in Italy. I studied Game Design at Event Horizon School in Bologna, where I specialized in level design during my final year.</p>
+    <p>I’m drawn to levels that reward curiosity, especially when something you learn makes you see a familiar space differently. I enjoy building layouts and puzzles in Unity and Unreal Engine and using playtest feedback to refine how players find their way through them.</p>
+  `;
+  work.after(about);
+}
+
 function enhanceProject() {
+  addAboutSection();
   addCaseIndex();
   addProjectPagination();
   if (typeof window.HTMLDialogElement?.prototype.showModal !== 'function') return;

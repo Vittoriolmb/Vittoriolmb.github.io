@@ -151,3 +151,12 @@ h1, h2, h3, .brand {
   color: var(--background);
 }
 .project-pagination > a:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+.home-about {
+  max-width: 48rem;
+  margin: clamp(2.75rem, 7vw, 5rem) 0 0;
+  padding-block: clamp(1.25rem, 3vw, 2rem) 0;
+  border-top: 1px solid var(--border);
+}
+.home-about h2 { font-size: clamp(1.5rem, 4vw, 2.15rem); }
+.home-about p { color: var(--muted); margin: .7rem 0 0; }
