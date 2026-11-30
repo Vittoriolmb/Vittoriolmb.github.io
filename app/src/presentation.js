@@ -141,7 +141,7 @@ function addAboutSection() {
 const minimapColors = {
   'isometric-tactical-rpg-arena': '#ae9dff',
   'le-fantome-decleau': '#b6f44a',
-  'innsaga': '#ff8c42',
+  'innsaga': 'var(--innsaga-accent)',
   'chrysalis': '#f3f2f8',
   'the-secret-weapon': '#ff719e',
 };

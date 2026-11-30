@@ -342,3 +342,10 @@ main > section[aria-labelledby="work-title"] { position: relative; }
   .project-minimap li:first-child .minimap-label { inset-inline: 0 auto; transform: none; }
   .project-minimap li:last-child .minimap-label { inset-inline: auto 0; transform: none; }
 }
+
+
+:root { --innsaga-accent: #ffb526; }
+.card:has(> a[href$="/innsaga"]),
+.case-study:has(.trailer iframe[src$="/DT-SwXcJyGc"]) {
+  --accent: var(--innsaga-accent);
+}
