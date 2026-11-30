@@ -349,3 +349,63 @@ main > section[aria-labelledby="work-title"] { position: relative; }
 .case-study:has(.trailer iframe[src$="/DT-SwXcJyGc"]) {
   --accent: var(--innsaga-accent);
 }
+
+
+/* The arena plan sits behind the title; its empty center leaves the text clear. */
+body:has(.case-study .project-featured-image[src$="/arena-isometric-render.png"]) { overflow-x: clip; }
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .case-title {
+  position: relative;
+  isolation: isolate;
+}
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .case-title::before,
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .case-title::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -6rem;
+  left: 50%;
+  width: 100vw;
+  height: clamp(20rem, 34vw, 31rem);
+  transform: translateX(-50%);
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, #000 0%, #000b 50%, transparent 100%);
+}
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .case-title::before {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+  clip-path: polygon(evenodd,
+    0 0, 12% 0, 16% 18%, 30% 18%, 35% 12%, 43% 12%, 47% 0, 53% 0, 57% 12%,
+    65% 12%, 70% 18%, 84% 18%, 88% 0, 100% 0, 100% 17%, 92% 17%, 87% 35%,
+    72% 35%, 65% 52%, 60% 52%, 60% 64%, 55% 64%, 55% 82%, 45% 82%, 45% 64%,
+    40% 64%, 40% 52%, 35% 52%, 28% 35%, 13% 35%, 8% 17%, 0 17%, 0 0,
+    0 3%, 11% 3%, 15% 21%, 31% 21%, 36% 15%, 44% 15%, 48% 3%, 52% 3%,
+    56% 15%, 64% 15%, 69% 21%, 85% 21%, 89% 3%, 100% 3%, 100% 14%, 91% 14%,
+    86% 32%, 71% 32%, 64% 49%, 59% 49%, 59% 61%, 54% 61%, 54% 79%, 46% 79%,
+    46% 61%, 41% 61%, 41% 49%, 36% 49%, 29% 32%, 14% 32%, 9% 14%, 0 14%, 0 3%);
+}
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .case-title::after {
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  clip-path: polygon(evenodd,
+    14% 9%, 34% 26%, 13% 54%, 14% 9%,
+    86% 9%, 66% 26%, 87% 54%, 86% 9%);
+}
+.case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .project-intro-media {
+  position: relative;
+  z-index: 1;
+}
+.card-featured > a[href$="/isometric-tactical-rpg-arena"] > img {
+  object-fit: cover;
+  object-position: center;
+}
+@media (min-width: 651px) {
+  .card-featured > a[href$="/isometric-tactical-rpg-arena"] > img {
+    align-self: stretch;
+    height: 100%;
+    min-height: 0;
+  }
+}
+@media (max-width: 650px) {
+  .case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .case-title::before,
+  .case-study:has(.project-featured-image[src$="/arena-isometric-render.png"]) .case-title::after {
+    opacity: .7;
+  }
+}
