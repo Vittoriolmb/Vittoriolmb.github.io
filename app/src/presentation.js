@@ -154,11 +154,10 @@ function addProjectMinimap(projects) {
   nav.setAttribute('aria-label', 'Portfolio navigation');
 
   const list = document.createElement('ul');
-  const links = [{ slug: '', title: 'Home' }, ...projects].map(({ slug, title }) => {
+  const links = projects.map(({ slug, title }) => {
     const item = document.createElement('li');
-    if (!slug) item.className = 'minimap-home';
     const link = document.createElement('a');
-    link.href = slug ? '#/portfolio/' + slug : '#/';
+    link.href = '#/portfolio/' + slug;
     link.style.setProperty('--minimap-color', minimapColors[slug] ?? 'var(--accent)');
 
     const marker = document.createElement('span');

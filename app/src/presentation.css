@@ -207,38 +207,53 @@ h1, h2, h3, .brand {
 
 
 .site-header {
-  --brand-column: clamp(7.7rem, 18vw, 9rem);
   position: sticky;
   top: 0;
   z-index: 5;
   background: var(--background);
 }
 .site-header > nav:first-child { padding-bottom: .3rem; }
-.site-header .brand { width: var(--brand-column); flex: none; text-align: center; }
+.site-header .brand {
+  position: relative;
+  isolation: isolate;
+  padding-inline: .5rem;
+}
+.site-header .brand::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  transform: translate(-50%, -50%) rotate(45deg);
+  pointer-events: none;
+}
 .case-study h2 { scroll-margin-top: 7.5rem; }
 
 .project-minimap { display: block; padding: 0; }
 .project-minimap ul {
   position: relative;
-  display: flex;
-  align-items: center;
-  width: max-content;
-  max-width: 100%;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: min(100%, 33rem);
   list-style: none;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
 }
 .project-minimap ul::before {
   content: "";
   position: absolute;
-  inset: 50% 0 auto 0;
+  inset: 50% 10% auto;
   height: 1px;
-  background: linear-gradient(to right, transparent, var(--accent) 18%, var(--border) 49%, transparent);
+  background: color-mix(in srgb, var(--accent) 44%, var(--border));
   opacity: .65;
   pointer-events: none;
 }
-.project-minimap li { position: relative; flex: 0 1 clamp(2.05rem, 7vw, 4rem); }
-.project-minimap li.minimap-home { flex: 0 0 var(--brand-column); }
+.project-minimap li { position: relative; }
 .project-minimap a {
   position: relative;
   display: grid;
@@ -252,7 +267,6 @@ h1, h2, h3, .brand {
   background: var(--background);
   border: 1px solid var(--minimap-color);
 }
-.minimap-home .minimap-marker { width: .95rem; height: .95rem; }
 .project-minimap a[aria-current] .minimap-marker,
 .project-minimap a:hover .minimap-marker { background: var(--minimap-color); }
 .minimap-label {
@@ -275,5 +289,6 @@ h1, h2, h3, .brand {
 .project-minimap a:hover .minimap-label,
 .project-minimap a:focus-visible .minimap-label { opacity: 1; }
 @media (max-width: 500px) {
+  .project-minimap li:first-child .minimap-label { inset-inline: 0 auto; transform: none; }
   .project-minimap li:last-child .minimap-label { inset-inline: auto 0; transform: none; }
 }
