@@ -146,23 +146,19 @@ const minimapColors = {
 };
 
 function addProjectMinimap(projects) {
-  if (!projects.length) return;
-  const nav = document.createElement('nav');
-  nav.className = 'project-minimap';
-  nav.setAttribute('aria-label', 'Projects');
+  const header = root.querySelector('.site-header');
+  if (!projects?.length || !header || header.querySelector('.project-minimap')) return;
 
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'minimap-toggle';
-  toggle.textContent = 'Projects';
-  toggle.setAttribute('aria-controls', 'minimap-projects');
+  const nav = document.createElement('nav');
+  nav.className = 'project-minimap wrap';
+  nav.setAttribute('aria-label', 'Portfolio navigation');
 
   const list = document.createElement('ul');
-  list.id = 'minimap-projects';
-  const links = projects.map(({ slug, title }) => {
+  const links = [{ slug: '', title: 'Home' }, ...projects].map(({ slug, title }) => {
     const item = document.createElement('li');
+    if (!slug) item.className = 'minimap-home';
     const link = document.createElement('a');
-    link.href = '#/portfolio/' + slug;
+    link.href = slug ? '#/portfolio/' + slug : '#/';
     link.style.setProperty('--minimap-color', minimapColors[slug] ?? 'var(--accent)');
 
     const marker = document.createElement('span');
@@ -174,32 +170,19 @@ function addProjectMinimap(projects) {
     link.append(marker, label);
     item.append(link);
     list.append(item);
-    link.addEventListener('click', () => setOpen(false));
     return link;
   });
 
-  function setOpen(open) {
-    nav.dataset.open = String(open);
-    toggle.setAttribute('aria-expanded', String(open));
-  }
-
   function highlightProject() {
-    const hash = window.location.hash.split('?')[0];
+    const hash = window.location.hash.split('?')[0] || '#/';
     links.forEach(link => {
       if (link.hash === hash) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
-    setOpen(false);
   }
 
-  toggle.addEventListener('click', () => setOpen(nav.dataset.open !== 'true'));
-  nav.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || nav.dataset.open !== 'true') return;
-    setOpen(false);
-    toggle.focus();
-  });
-  nav.append(toggle, list);
-  document.body.append(nav);
+  nav.append(list);
+  header.append(nav);
   window.addEventListener('hashchange', highlightProject);
   highlightProject();
 }
@@ -213,6 +196,7 @@ function updateFantomeCard() {
 }
 
 function enhanceProject() {
+  addProjectMinimap(projectOrder);
   updateFantomeCard();
   addAboutSection();
   addCaseIndex();
@@ -284,7 +268,6 @@ if (root) {
     })
     .then(projects => {
       projectOrder = projects;
-      addProjectMinimap(projects);
       enhanceProject();
     })
     .catch(() => {});
