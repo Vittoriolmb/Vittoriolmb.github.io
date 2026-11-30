@@ -75,6 +75,13 @@ function Project() {
         allowFullScreen
       />
     </div>}
+    {project.featuredImage && <img
+      className="project-featured-image"
+      src={asset(project.featuredImage.file)}
+      alt={project.featuredImage.alt}
+      width="1578"
+      height="883"
+    />}
     <section className="prose" aria-labelledby="overview">
       <h2 id="overview">Overview</h2>
       <TextBlocks blocks={project.overview} />

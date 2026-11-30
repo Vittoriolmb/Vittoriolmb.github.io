@@ -3,7 +3,11 @@
     "slug": "isometric-tactical-rpg-arena",
     "title": "Isometric Tactical RPG Arena",
     "role": "Level Design · Unity 6",
-    "cover": "isometric-tactical-rpg-arena.png",
+    "cover": "arena-isometric-render.png",
+    "featuredImage": {
+      "file": "arena-isometric-render.png",
+      "alt": "Isometric view of the tactical arena blockout"
+    },
     "overview": [
       "This is an arena made for a turn-based isometric boss battler set in a ruined Greek temple.",
       "The arena was designed around strategic positioning, environmental interaction and line-of-sight management, allowing players to manipulate the boss's behaviour instead of relying solely on direct combat."
