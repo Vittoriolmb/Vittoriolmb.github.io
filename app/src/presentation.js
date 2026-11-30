@@ -285,6 +285,7 @@ function addFantomeCity() {
     'fantome-pipe fantome-pipe-left',
     'fantome-pipe fantome-pipe-right',
     'fantome-pipe fantome-pipe-distant',
+    'fantome-gas fantome-gas-high',
     'fantome-gas fantome-gas-back',
     'fantome-lamp',
     'fantome-gas fantome-gas-front',
