@@ -10,7 +10,7 @@
       "height": 883
     },
     "overview": [
-      "This is an arena made for a turn-based isometric boss battler set in a ruined Greek temple.",
+      "This Unity 6 blockout explores an arena for a turn-based isometric boss encounter set in a ruined Greek temple.",
       "The arena was designed around strategic positioning, environmental interaction and line-of-sight management, allowing players to manipulate the boss's behaviour instead of relying solely on direct combat."
     ],
     "contribution": [
@@ -19,7 +19,7 @@
         "Designing and iterating on the arena layout through multiple playtesting sessions, refining the encounter based on gameplay feedback and identified edge cases.",
         "Designing the terrain composition and environmental interactions to support strategic positioning, line-of-sight management and boss manipulation.",
         "Creating a complete Level Design Document, including gameplay analysis, design goals, iteration process, encounter flow, terrain documentation, visual references and asset specifications.",
-        "Building the final arena as a playable blockout in Unity to validate scale, readability and camera composition."
+        "Building the final arena as a blockout in Unity to validate scale, readability and camera composition."
       ]
     ],
     "media": [
@@ -61,12 +61,6 @@
           "title": "Check what the boss can see",
           "text": "The sightline diagram shows the boss’s starting view. It helps explain how exposure changes with the player’s opening position.",
           "image": "isometric-tactical-rpg-arena-3.webp"
-        },
-        {
-          "title": "Test the playable blockout",
-          "text": "I built the arena in Unity to check scale, readability and camera composition, then refined the encounter through playtesting and feedback.",
-          "image": "arena-isometric-render.png",
-          "caption": "Playable arena blockout in Unity 6"
         }
       ]
     }
