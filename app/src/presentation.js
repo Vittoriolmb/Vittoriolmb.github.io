@@ -2,6 +2,7 @@ const sections = [
   ['overview', 'Overview'],
   ['contribution', 'My role'],
   ['process-title', 'Design process'],
+  ['gallery', 'Project gallery'],
 ];
 
 const root = document.getElementById('root');
@@ -12,32 +13,32 @@ function addCaseIndex() {
   const title = root.querySelector('.case-title');
   if (!title) return;
 
-  const index = title.querySelector('.case-index');
-  if (!root.querySelector('.design-process')) {
-    index?.remove();
-    return;
-  }
+  const article = title.closest('.case-study');
+  if (!article) return;
+  const available = sections.filter(([id]) => article.querySelector('#' + id));
+  const key = available.map(([id]) => id).join(' ');
+  const existing = title.querySelector('.case-index');
+  if (!key || existing?.dataset.sections === key) return;
 
-  if (!index) {
-    const nav = document.createElement('nav');
-    nav.className = 'case-index';
-    nav.setAttribute('aria-label', 'Case study sections');
-    for (const [id, label] of sections) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = label;
-      button.addEventListener('click', () => {
-        const heading = document.getElementById(id);
-        if (!heading) return;
-        heading.tabIndex = -1;
-        heading.focus({ preventScroll: true });
-        heading.scrollIntoView({ block: 'start' });
-      });
-      nav.append(button);
-    }
-    title.append(nav);
+  const nav = document.createElement('nav');
+  nav.className = 'case-index';
+  nav.dataset.sections = key;
+  nav.setAttribute('aria-label', 'Project sections');
+  for (const [id, label] of available) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.addEventListener('click', () => {
+      const heading = article.querySelector('#' + id);
+      if (!heading) return;
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'start' });
+    });
+    nav.append(button);
   }
-
+  if (existing) existing.replaceWith(nav);
+  else title.append(nav);
 }
 
 let projectOrder;
