@@ -5,8 +5,9 @@
     "role": "Level Design · Unity 6",
     "cover": "arena-isometric-render.png",
     "featuredImage": {
-      "file": "arena-isometric-render.png",
-      "alt": "Isometric view of the tactical arena blockout"
+      "alt": "Isometric view of the tactical arena blockout",
+      "width": 1578,
+      "height": 883
     },
     "overview": [
       "This is an arena made for a turn-based isometric boss battler set in a ruined Greek temple.",
@@ -79,7 +80,7 @@
     ],
     "links": [
       {
-        "label": "Le Fantome D'Ecleau ITCH.IO",
+        "label": "View on itch.io",
         "url": "https://eventhorizonschool.itch.io/project-society"
       }
     ],
@@ -129,7 +130,7 @@
     ],
     "links": [
       {
-        "label": "InnSaga ITCH.IO",
+        "label": "View on itch.io",
         "url": "https://eventhorizonschool.itch.io/innsaga"
       }
     ],
@@ -171,12 +172,17 @@
     ],
     "links": [
       {
-        "label": "Chrysalis ITCH.IO",
+        "label": "View on itch.io",
         "url": "https://mystic-flood-studio.itch.io/chrysalis"
       }
     ],
     "summaryRole": "Designed and implemented core gameplay mechanics, including the spirit form, contributing to a level design that required players to approach spaces from two different perspectives. Iterated on the experience through playtesting to improve clarity, pacing, and player engagement.",
-    "engine": "Unity 5"
+    "engine": "Unity 5",
+    "featuredImage": {
+      "alt": "Chrysalis cover image",
+      "width": 1280,
+      "height": 598
+    }
   },
   {
     "slug": "the-secret-weapon",
@@ -204,11 +210,16 @@
     ],
     "links": [
       {
-        "label": "The Secret Weapon: STEAM",
+        "label": "View on Steam",
         "url": "https://store.steampowered.com/app/2818390/The_Secret_Weapon/"
       }
     ],
     "summaryRole": "Designed and balanced the core card mechanics and round structure for a multiplayer party game developed during a one-week game jam. Focused on creating a clear and replayable gameplay loop under tight time constraints, iterating quickly based on team feedback.",
-    "engine": "Unity 5"
+    "engine": "Unity 5",
+    "featuredImage": {
+      "alt": "The Secret Weapon cover image",
+      "width": 460,
+      "height": 215
+    }
   }
 ]

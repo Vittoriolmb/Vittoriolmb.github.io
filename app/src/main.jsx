@@ -77,10 +77,10 @@ function Project() {
     </div>}
     {project.featuredImage && <img
       className="project-featured-image"
-      src={asset(project.featuredImage.file)}
+      src={asset(project.cover)}
       alt={project.featuredImage.alt}
-      width="1578"
-      height="883"
+      width={project.featuredImage.width}
+      height={project.featuredImage.height}
     />}
     <section className="prose" aria-labelledby="overview">
       <h2 id="overview">Overview</h2>
@@ -93,6 +93,9 @@ function Project() {
     {project.designDocument && <a className="document-link" href={project.designDocument.url}>
       {project.designDocument.label} <span aria-hidden="true">↗</span>
     </a>}
+    {!!project.links.length && <div className="project-links">
+      {project.links.map(({ url, label }) => <a className="action" key={url} href={url}>{label} ↗</a>)}
+    </div>}
     {!!project.media.length && <section aria-labelledby="gallery">
       <h2 id="gallery">Project gallery</h2>
       <div className="gallery">
@@ -108,9 +111,7 @@ function Project() {
         })}
       </div>
     </section>}
-    {!!project.links.length && <div className="project-links">
-      {project.links.map(({ url, label }) => <a className="action" key={url} href={url}>{label} ↗</a>)}
-    </div>}
+
   </article>;
 }
 
