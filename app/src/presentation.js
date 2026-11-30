@@ -137,7 +137,83 @@ function addAboutSection() {
   work.after(about);
 }
 
+const minimapColors = {
+  'isometric-tactical-rpg-arena': '#ae9dff',
+  'le-fantome-decleau': '#b6f44a',
+  'innsaga': '#ff8c42',
+  'chrysalis': '#f3f2f8',
+  'the-secret-weapon': '#ff719e',
+};
+
+function addProjectMinimap(projects) {
+  if (!projects.length) return;
+  const nav = document.createElement('nav');
+  nav.className = 'project-minimap';
+  nav.setAttribute('aria-label', 'Projects');
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'minimap-toggle';
+  toggle.textContent = 'Projects';
+  toggle.setAttribute('aria-controls', 'minimap-projects');
+
+  const list = document.createElement('ul');
+  list.id = 'minimap-projects';
+  const links = projects.map(({ slug, title }) => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = '#/portfolio/' + slug;
+    link.style.setProperty('--minimap-color', minimapColors[slug] ?? 'var(--accent)');
+
+    const marker = document.createElement('span');
+    marker.className = 'minimap-marker';
+    marker.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.className = 'minimap-label';
+    label.textContent = title;
+    link.append(marker, label);
+    item.append(link);
+    list.append(item);
+    link.addEventListener('click', () => setOpen(false));
+    return link;
+  });
+
+  function setOpen(open) {
+    nav.dataset.open = String(open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function highlightProject() {
+    const hash = window.location.hash.split('?')[0];
+    links.forEach(link => {
+      if (link.hash === hash) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    setOpen(false);
+  }
+
+  toggle.addEventListener('click', () => setOpen(nav.dataset.open !== 'true'));
+  nav.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || nav.dataset.open !== 'true') return;
+    setOpen(false);
+    toggle.focus();
+  });
+  nav.append(toggle, list);
+  document.body.append(nav);
+  window.addEventListener('hashchange', highlightProject);
+  highlightProject();
+}
+
+function updateFantomeCard() {
+  const label = root.querySelector('.card a[href$="/le-fantome-decleau"] .action');
+  const text = label?.firstChild;
+  if (text?.nodeType === 3 && text.nodeValue.trim() !== 'View Project') {
+    text.nodeValue = 'View Project ';
+  }
+}
+
 function enhanceProject() {
+  updateFantomeCard();
   addAboutSection();
   addCaseIndex();
   addProjectPagination();
@@ -208,6 +284,7 @@ if (root) {
     })
     .then(projects => {
       projectOrder = projects;
+      addProjectMinimap(projects);
       enhanceProject();
     })
     .catch(() => {});

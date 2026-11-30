@@ -46,7 +46,7 @@ function Home() {
               <h3>{project.title}</h3>
               <p className="card-summary"><strong>My role</strong> {project.summaryRole}</p>
               <p className="card-engine"><strong>Engine</strong> {project.engine}</p>
-              <span className="action">{project.designProcess ? 'View case study' : 'View project'} <span aria-hidden="true">→</span></span>
+              <span className="action">{project.slug === 'le-fantome-decleau' ? 'View Project' : project.designProcess ? 'View case study' : 'View project'} <span aria-hidden="true">→</span></span>
             </div>
           </Link>
         </article>)}

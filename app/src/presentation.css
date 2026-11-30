@@ -203,3 +203,100 @@ h1, h2, h3, .brand {
 }
 .cv-content > iframe { height: min(76dvh, 58rem); }
 .cv-content > img { height: auto; }
+
+
+.project-minimap {
+  position: fixed;
+  z-index: 5;
+  inset: 50% .65rem auto auto;
+  transform: translateY(-50%);
+  display: block;
+  padding: 0;
+}
+.project-minimap ul { position: relative; list-style: none; margin: 0; padding: 0; }
+.project-minimap ul::before {
+  content: "";
+  position: absolute;
+  inset: 1rem auto 1rem 50%;
+  width: 1px;
+  background: var(--border);
+  pointer-events: none;
+}
+.project-minimap li { position: relative; }
+.project-minimap a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+}
+.minimap-marker {
+  width: .6rem;
+  height: .6rem;
+  transform: rotate(45deg);
+  background: var(--background);
+  border: 1px solid var(--minimap-color);
+}
+.project-minimap a[aria-current] .minimap-marker,
+.project-minimap a:hover .minimap-marker { background: var(--minimap-color); }
+.minimap-label {
+  position: absolute;
+  right: calc(100% + .35rem);
+  width: max-content;
+  max-width: min(20rem, 75vw);
+  padding: .25rem .55rem;
+  border: 1px solid var(--border);
+  border-radius: .35rem;
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: .8rem;
+  opacity: 0;
+  pointer-events: none;
+}
+.project-minimap a:hover .minimap-label,
+.project-minimap a:focus-visible .minimap-label { opacity: 1; }
+.minimap-toggle { display: none; }
+@media (max-width: 1215px) {
+  .project-minimap { inset: auto 1rem calc(1rem + env(safe-area-inset-bottom)) auto; transform: none; }
+  .minimap-toggle {
+    display: block;
+    margin-inline-start: auto;
+    padding: .5rem .85rem;
+    border: 1px solid var(--accent);
+    border-radius: .45rem;
+    background: var(--surface);
+    color: var(--foreground);
+    font: inherit;
+    cursor: pointer;
+  }
+  .project-minimap ul {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + .5rem);
+    width: min(19rem, calc(100vw - 2rem));
+    padding: .4rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .project-minimap[data-open="false"] ul, .project-minimap ul::before { display: none; }
+  .project-minimap a {
+    grid-template-columns: 1rem 1fr;
+    place-items: center start;
+    gap: .65rem;
+    width: 100%;
+    height: auto;
+    min-height: 2.75rem;
+    padding: .35rem .65rem;
+  }
+  .project-minimap a[aria-current] { color: var(--minimap-color); }
+  .minimap-label {
+    position: static;
+    width: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    opacity: 1;
+  }
+}
