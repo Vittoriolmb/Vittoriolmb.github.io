@@ -97,46 +97,40 @@ function addAboutSection() {
     <p>I’m Vittorio Lambiase, a gameplay and level designer based in Italy. I studied Game Design at Event Horizon School in Bologna, where I specialized in level design during my final year.</p>
     <p>I’m drawn to levels that reward curiosity, especially when something you learn makes you see a familiar space differently. I enjoy building layouts and puzzles in Unity and Unreal Engine and using playtest feedback to refine how players find their way through them.</p>
   `;
-  work.after(about);
-}
+  const cv = document.createElement('details');
+  cv.className = 'about-cv';
+  cv.innerHTML = '<summary>View my CV</summary><div class="cv-content"></div>';
+  cv.addEventListener('toggle', () => {
+    const content = cv.querySelector('.cv-content');
+    if (!cv.open || content.childElementCount) return;
 
-function addMapAnnotations() {
-  if (!projectOrder) return;
-  const slug = window.location.hash.split('?')[0].split('/').at(-1);
-  const media = projectOrder.find(project => project.slug === slug)?.media;
-  if (!media) return;
+    const pdf = new URL('../../assets/Vittorio_Lambiase_CV.pdf', import.meta.url);
+    const download = document.createElement('a');
+    download.className = 'action';
+    download.href = pdf.href;
+    download.download = 'Vittorio_Lambiase_CV.pdf';
+    download.textContent = 'Download PDF';
 
-  for (const link of root.querySelectorAll('.design-process figure > a')) {
-    const figure = link.closest('figure');
-    const filename = new URL(link.href).pathname.split('/').at(-1);
-    const notes = media.find(image => image.file === filename)?.annotations;
-    if (!notes || figure.querySelector('.map-annotation-list')) continue;
-
-    const list = document.createElement('ol');
-    list.className = 'map-annotation-list';
-    for (const [index, note] of notes.entries()) {
-      const marker = document.createElement('span');
-      marker.className = 'map-annotation-marker';
-      marker.style.left = note.x + '%';
-      marker.style.top = note.y + '%';
-      marker.setAttribute('aria-hidden', 'true');
-      marker.textContent = index + 1;
-      link.append(marker);
-
-      const item = document.createElement('li');
-      const title = document.createElement('strong');
-      title.textContent = note.title;
-      item.append(title, ' ' + note.text);
-      list.append(item);
+    const inlinePdf = navigator.pdfViewerEnabled && !window.matchMedia('(max-width: 650px)').matches;
+    const preview = document.createElement(inlinePdf ? 'iframe' : 'img');
+    if (inlinePdf) {
+      preview.title = 'Vittorio Lambiase CV';
+      preview.src = pdf.href;
+    } else {
+      preview.alt = 'Preview of Vittorio Lambiase’s CV. Download the PDF for selectable text.';
+      preview.width = 1275;
+      preview.height = 1650;
+      preview.src = new URL('../../assets/vittorio-lambiase-cv-preview.webp', import.meta.url).href;
     }
-    link.classList.add('annotated-map');
-    figure.append(list);
-  }
+
+    content.append(download, preview);
+  });
+  about.append(cv);
+  work.after(about);
 }
 
 function enhanceProject() {
   addAboutSection();
-  addMapAnnotations();
   addCaseIndex();
   addProjectPagination();
   if (typeof window.HTMLDialogElement?.prototype.showModal !== 'function') return;
