@@ -155,7 +155,7 @@ function addProjectMinimap(projects) {
   nav.setAttribute('aria-label', 'Portfolio navigation');
 
   const list = document.createElement('ul');
-  const links = projects.map(({ slug, title }) => {
+  projects.forEach(({ slug, title }) => {
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = '#/portfolio/' + slug;
@@ -170,21 +170,18 @@ function addProjectMinimap(projects) {
     link.append(marker, label);
     item.append(link);
     list.append(item);
-    return link;
   });
-
-  function highlightProject() {
-    const hash = window.location.hash.split('?')[0] || '#/';
-    links.forEach(link => {
-      if (link.hash === hash) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
-  }
 
   nav.append(list);
   header.append(nav);
-  window.addEventListener('hashchange', highlightProject);
-  highlightProject();
+}
+
+function syncMinimap() {
+  const route = window.location.hash.split('?')[0].replace(/\/+$/, '');
+  for (const link of root.querySelectorAll('.project-minimap a')) {
+    if (link.hash === route) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
 }
 
 function updateFantomeCard() {
@@ -197,6 +194,7 @@ function updateFantomeCard() {
 
 function enhanceProject() {
   addProjectMinimap(projectOrder);
+  syncMinimap();
   updateFantomeCard();
   addAboutSection();
   addCaseIndex();
@@ -289,5 +287,8 @@ if (root) {
     const target = event.target.closest('img[data-map-viewer]');
     if (target && openImage(target)) event.preventDefault();
   });
-  window.addEventListener('hashchange', () => { if (viewer?.open) viewer.close(); });
+  window.addEventListener('hashchange', () => {
+    syncMinimap();
+    if (viewer?.open) viewer.close();
+  });
 }

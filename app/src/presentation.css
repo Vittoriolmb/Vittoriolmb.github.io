@@ -282,8 +282,7 @@ h1, h2, h3, .brand {
   background: var(--background);
   border: 1px solid var(--minimap-color);
 }
-.project-minimap a[aria-current] .minimap-marker,
-.project-minimap a:hover .minimap-marker { background: var(--minimap-color); }
+.project-minimap a[aria-current="page"] .minimap-marker { background: var(--minimap-color); }
 .minimap-label {
   position: absolute;
   top: calc(100% + .25rem);
