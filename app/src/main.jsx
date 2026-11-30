@@ -104,22 +104,30 @@ function Project() {
       <p className="role">{project.role}</p>
       <h1>{project.title}</h1>
     </div>
-    {project.video && <div className="trailer">
-      <iframe
-        title={`${project.title} trailer`}
-        src={`https://www.youtube-nocookie.com/embed/${project.video}`}
-        loading="lazy"
-        allowFullScreen
-      />
-    </div>}
-    {project.featuredImage && <img
-      className="project-featured-image"
-      src={asset(project.cover)}
-      alt={project.featuredImage.alt}
-      width={project.featuredImage.width}
-      height={project.featuredImage.height}
-    />}
+    <div className="project-intro-media">
+      {project.video && <div className="trailer">
+        <iframe
+          title={`${project.title} trailer`}
+          src={`https://www.youtube-nocookie.com/embed/${project.video}`}
+          loading="lazy"
+          allowFullScreen
+        />
+      </div>}
+      {project.featuredImage && <img
+        className="project-featured-image"
+        src={asset(project.cover)}
+        alt={project.featuredImage.alt}
+        width={project.featuredImage.width}
+        height={project.featuredImage.height}
+      />}
+      {!!project.links.length && <div className="project-links">
+        {project.links.map(({ url, label }) => <a className="store-link" key={url} href={url}>
+          {label} <span aria-hidden="true">↗</span>
+        </a>)}
+      </div>}
+    </div>
     <section className="prose" aria-labelledby="overview">
+      {!!project.links.length && <SectionDivider />}
       <h2 id="overview">Overview</h2>
       <TextBlocks blocks={project.overview} />
     </section>
@@ -131,16 +139,9 @@ function Project() {
     {project.designDocument && <a className="document-link" href={project.designDocument.url}>
       {project.designDocument.label} <span aria-hidden="true">↗</span>
     </a>}
-    {!!project.links.length && <section className="project-download" aria-labelledby="download-title">
-      <h2 id="download-title">Get the game</h2>
-      <div className="project-links">
-        {project.links.map(({ url, label }) => <a className="store-link" key={url} href={url}>
-          {label} <span aria-hidden="true">↗</span>
-        </a>)}
-      </div>
-    </section>}
     {project.designProcess && <DesignProcess process={project.designProcess} project={project} />}
     {!project.designProcess && !!project.media.length && <section aria-labelledby="gallery">
+      <SectionDivider />
       <h2 id="gallery">Project gallery</h2>
       <div className="gallery">
         {project.media.map((image, index) => <ProjectFigure

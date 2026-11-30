@@ -115,14 +115,7 @@ figcaption { padding: .65rem 1rem; }
   text-decoration: none;
 }
 .document-link:hover { text-decoration: underline; }
-.project-download {
-  justify-self: center;
-  width: min(100%, 880px);
-  padding: clamp(1.25rem, 4vw, 2rem);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
+.project-intro-media { display: grid; gap: 1rem; }
 .store-link {
   display: inline-flex;
   align-items: center;
