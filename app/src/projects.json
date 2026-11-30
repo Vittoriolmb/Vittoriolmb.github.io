@@ -29,18 +29,13 @@
       {
         "caption": "The Boss's initial line of sight",
         "file": "isometric-tactical-rpg-arena-3.webp"
-      },
-      {
-        "caption": "",
-        "file": "isometric-tactical-rpg-arena-4.webp"
       }
     ],
-    "links": [
-      {
-        "label": "Level Design Document",
-        "url": "https://drive.google.com/file/d/1Xf-hPykJadHQIFkzgtUJ9mIVwRoBRclw/view?usp=sharing"
-      }
-    ]
+    "links": [],
+    "designDocument": {
+      "label": "Level Design Document",
+      "url": "https://drive.google.com/file/d/1Xf-hPykJadHQIFkzgtUJ9mIVwRoBRclw/view?usp=sharing"
+    }
   },
   {
     "slug": "le-fantome-decleau",
@@ -52,11 +47,20 @@
       "The story is set in a buried city that collapsed underground after a civil war. The player takes on the role of a young woman searching for her missing brother, navigating through the ruins of a society torn apart by ideological conflict.",
       "The game presents narrative parallels between the protagonist’s past and the history of the city, gradually revealed through exploration and environmental storytelling. It is aimed at a young adult audience and features a dark, introspective tone."
     ],
-    "contribution": [],
+    "contribution": [
+      "This project was developed by a team of students using Unity. I was responsible for:",
+      [
+        "Designing the core gameplay mechanics and loop",
+        "Creating levels and puzzles that guided the player through gradual discovery",
+        "Managing game pacing and flow through level structure and interactions",
+        "Pitching the game concept during internal presentations and public events"
+      ],
+      "Both the level design and gameplay systems were built around one of the game’s central themes: Light and Darkness, which influenced how players explore and interact with the environment."
+    ],
     "media": [
       {
         "url": "https://sites.google.com/sitesv-images-rt/APXyLQcP7oYEwDAGqiQZfzbDr79iKzM_YgfLxzXLx2JUrHHiTddRkE2uZJiOgjwdlLDHA7Ldh8Hn4dZIQQDnIs7Ys9RUDeapvYMiq6XLP7vCju3JCVK1dpafxabzUTJoDwhj6TJRNYmNVdoqRsuq_wTW4Wt_EsWw9XMMbLo2e8vjZpzcjKgjpADgXIMoRF0n0grYxlc-kR0hWM9vyNgaj_LSIgm0uqjB5QO_mn1ukA=w1280",
-        "caption": ""
+        "caption": "The two main mechanics the player uses throughout the game"
       },
       {
         "url": "https://sites.google.com/sitesv-images-rt/APXyLQfliAm0OOBzEQAQlJktIfv1l8mLC6ZiVAy6U91E2n9Ovh9XyF8vxH_CpoFICtguu01zoCSxI9GzXXIe-HVVD1Q6EFSQqpJDxsk_wKMjLyppE8FK7fv3pSqgRaOgoktlfYEzOSBunENBua2YKUjtUZ0fgTyHim8-Ga1lEpRegnJ4tViOsvGOatIht5dBGiMZtYMA_FcodqJaxJkvABhKlDwTEd5CL3-Wi2oG-onVHJs=w1280",
@@ -65,23 +69,19 @@
       {
         "caption": "Detailed Level Design of the tutorial zone",
         "file": "le-fantome-decleau-3.webp"
-      },
-      {
-        "caption": "",
-        "file": "le-fantome-decleau-4.webp"
       }
     ],
     "links": [
-      {
-        "label": "Game Design Document",
-        "url": "https://docs.google.com/document/d/18FYQSDD1cOrlVTLIpbjQWpidl8nvTaaL_H3noeFV1RQ/edit?usp=sharing"
-      },
       {
         "label": "Le Fantome D'Ecleau ITCH.IO",
         "url": "https://eventhorizonschool.itch.io/project-society"
       }
     ],
-    "video": "iEEJjo7ekoY"
+    "video": "iEEJjo7ekoY",
+    "designDocument": {
+      "label": "Game Design Document",
+      "url": "https://docs.google.com/document/d/18FYQSDD1cOrlVTLIpbjQWpidl8nvTaaL_H3noeFV1RQ/edit?usp=sharing"
+    }
   },
   {
     "slug": "innsaga",
@@ -117,23 +117,19 @@
       {
         "url": "https://sites.google.com/sitesv-images-rt/APXyLQdqInGunaPZ0kGYUmTmo_isO1eN_7o-w749y8RveHUFURkweXd4rSdXLJy7Pi5V9YwOgLsra3HQsstXzvY1Luw2HcKoZis3PpLqZNR_LLsoJ1Iuh2PbbCeK9dHT8v62LUoaz2WFVTudZ0gc_bXV1A1tO9AmgzEbRNMPzdrhoF8dIcif36jXDolHYHWzO9hH5kj4Io1R9KH1Tgx-f7ocr60wnvI7KLTEW-aBaiu-=w1280",
         "caption": "All the available ingredients"
-      },
-      {
-        "url": "https://sites.google.com/sitesv-images-rt/APXyLQeiNZb_t5YxRiTgqIpj7u6VS_3u3fXKB3Nk5UcFD_5JYBDtDagtnXLDf9rTMFfwD_tVVhoEcPFqNLMkuV1emDJEawKD5TT0eTEm9LTvg5IUe3tKJ_7W1VMyt-02awQtDqYkTKP1J3DzJF818LjijPLvkBm9eGxKL6mRGiV_2lDj3zcFSGqAuz0nN7NM=w1280",
-        "caption": ""
       }
     ],
     "links": [
-      {
-        "label": "Game Design Document",
-        "url": "https://docs.google.com/document/d/10r36oHcMl06duLODjSvHy8dTgDpUIPHXx4zdLp3HYXY/edit?usp=sharing"
-      },
       {
         "label": "InnSaga ITCH.IO",
         "url": "https://eventhorizonschool.itch.io/innsaga"
       }
     ],
-    "video": "DT-SwXcJyGc"
+    "video": "DT-SwXcJyGc",
+    "designDocument": {
+      "label": "Game Design Document",
+      "url": "https://docs.google.com/document/d/10r36oHcMl06duLODjSvHy8dTgDpUIPHXx4zdLp3HYXY/edit?usp=sharing"
+    }
   },
   {
     "slug": "chrysalis",
@@ -160,10 +156,6 @@
       },
       {
         "url": "https://sites.google.com/sitesv-images-rt/APXyLQeEt-lHEo4326s48vF7EJ4GFsyT7PrI3qC6I3F-xfKibFFNWILTDsaqebtUsR5AWZaoY28-usUVxTHWqd9dEBQXfWe3wzlpseh63qtl9kiWexyY9p2JTo0o85VEmtkDa-hWvUKmBGrlaK7bI67oiqFkhSifjP3ThfUDbxvS45yEsAitaEY-3tE9SpY_wed-1zfby1cjvt5FHY21KkxAs9futDF1T46M_39rHgCF=w1280",
-        "caption": ""
-      },
-      {
-        "url": "https://sites.google.com/sitesv-images-rt/APXyLQeiNZb_t5YxRiTgqIpj7u6VS_3u3fXKB3Nk5UcFD_5JYBDtDagtnXLDf9rTMFfwD_tVVhoEcPFqNLMkuV1emDJEawKD5TT0eTEm9LTvg5IUe3tKJ_7W1VMyt-02awQtDqYkTKP1J3DzJF818LjijPLvkBm9eGxKL6mRGiV_2lDj3zcFSGqAuz0nN7NM=w1280",
         "caption": ""
       }
     ],
@@ -196,10 +188,6 @@
       {
         "url": "https://sites.google.com/sitesv-images-rt/APXyLQfNIz4D-lic4FiXVJ3nH2teOAjx3Y7MTpPNraI7f0hdBc5vYvfjdIst9ZUTyjJXpp3oDm9HMM8u_ueX_2E6xVhkTncj_NyRFKDJUIbesVl_4HjkdBkZCUNB7huR0ewc_v54p-ZopMU0DtsQovSsPtvBa-9RCDjIyPjEdwbBajtpnOrQUI2CEP1CXw0FJFAH8lDSpRpc1ZOz2hy3ncyVWm5LWmXjaTMXfaChc12UCaY=w1280",
         "caption": ""
-      },
-      {
-        "caption": "",
-        "file": "the-secret-weapon-3.webp"
       }
     ],
     "links": [

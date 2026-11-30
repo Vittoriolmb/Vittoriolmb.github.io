@@ -35,12 +35,25 @@ h3 { font-size: clamp(1.55rem, 3vw, 2.5rem); }
 .prose { max-width: 73ch; }
 .prose p, .prose li, figcaption, .site-footer { color: var(--muted); }
 .prose li + li { margin-top: .45rem; }
-.trailer { max-width: 880px; }
+.trailer { width: min(100%, 880px); margin-inline: auto; text-align: center; }
 .trailer iframe { width: 100%; display: block; aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: .5rem; }
 figure { margin: 0; }
 figure a, figure img { display: block; width: 100%; border-radius: inherit; }
 figure img { aspect-ratio: 16 / 10; object-fit: contain; }
 figcaption { padding: .65rem 1rem; }
+.document-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .7rem 1rem;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--background);
+  font-weight: 750;
+  text-decoration: none;
+}
+.document-link:hover { text-decoration: underline; }
 .project-links { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
 .site-footer { border-width: 1px 0 0; margin-top: 4rem; }
 @media (max-width: 650px) {

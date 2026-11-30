@@ -66,10 +66,6 @@ function Project() {
       <p className="role">{project.role}</p>
       <h1>{project.title}</h1>
     </div>
-    <section className="prose" aria-labelledby="overview">
-      <h2 id="overview">Overview</h2>
-      <TextBlocks blocks={project.overview} />
-    </section>
     {project.video && <div className="trailer">
       <iframe
         title={`${project.title} trailer`}
@@ -79,6 +75,13 @@ function Project() {
       />
       <a className="action" href={`https://www.youtube.com/watch?v=${project.video}`}>Watch on YouTube</a>
     </div>}
+    {project.designDocument && <a className="document-link" href={project.designDocument.url}>
+      {project.designDocument.label} <span aria-hidden="true">↗</span>
+    </a>}
+    <section className="prose" aria-labelledby="overview">
+      <h2 id="overview">Overview</h2>
+      <TextBlocks blocks={project.overview} />
+    </section>
     <section className="prose" aria-labelledby="contribution">
       <h2 id="contribution">My role</h2>
       <TextBlocks blocks={project.contribution} />
