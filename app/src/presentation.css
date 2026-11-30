@@ -742,13 +742,12 @@ body:has(.arena-sea, .fantome-city, .innsaga-interior) { overflow-x: clip; }
 
 .innsaga-benches {
   position: absolute;
-  top: 71%;
+  top: 81%;
   right: 7%;
   width: 14%;
   height: 6%;
   border-radius: .25rem;
   background: var(--inn-wood);
-  box-shadow: clamp(1rem, 4vw, 5rem) clamp(-2.2rem, -2vw, -.75rem) 0 -.15rem var(--inn-detail);
 }
 .innsaga-benches::after {
   content: "";
