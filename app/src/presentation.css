@@ -161,20 +161,39 @@ h1, h2, h3, .brand {
 .home-about h2 { font-size: clamp(1.5rem, 4vw, 2.15rem); }
 .home-about p { color: var(--muted); margin: .7rem 0 0; }
 
-.about-cv { margin-top: 1.25rem; }
-.about-cv summary {
-  display: inline-block;
-  padding: .55rem .9rem;
+.cv-open, .cv-close {
+  border: 0;
   border-radius: calc(var(--radius) / 2);
+  padding: .55rem .9rem;
   background: var(--accent);
   color: var(--background);
+  font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
-.about-cv summary::-webkit-details-marker { display: none; }
-.about-cv summary:hover { text-decoration: underline; }
-.cv-content { display: grid; gap: .75rem; margin-top: 1rem; }
-.cv-content > a { justify-self: start; }
+.cv-open { margin-top: 1.25rem; }
+.cv-open:hover, .cv-close:hover { text-decoration: underline; }
+.cv-dialog {
+  width: min(94vw, 60rem);
+  max-height: 94dvh;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--foreground);
+}
+.cv-dialog::backdrop { background: rgb(0 0 0 / .85); }
+.cv-toolbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .75rem 1rem;
+  background: var(--surface);
+}
+.cv-content { padding: 0 1rem 1rem; }
 .cv-content > iframe, .cv-content > img {
   display: block;
   width: 100%;
@@ -182,5 +201,5 @@ h1, h2, h3, .brand {
   border-radius: calc(var(--radius) / 2);
   background: white;
 }
-.cv-content > iframe { height: min(80vh, 58rem); }
+.cv-content > iframe { height: min(76dvh, 58rem); }
 .cv-content > img { height: auto; }

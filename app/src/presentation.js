@@ -97,35 +97,42 @@ function addAboutSection() {
     <p>I’m Vittorio Lambiase, a gameplay and level designer based in Italy. I studied Game Design at Event Horizon School in Bologna, where I specialized in level design during my final year.</p>
     <p>I’m drawn to levels that reward curiosity, especially when something you learn makes you see a familiar space differently. I enjoy building layouts and puzzles in Unity and Unreal Engine and using playtest feedback to refine how players find their way through them.</p>
   `;
-  const cv = document.createElement('details');
-  cv.className = 'about-cv';
-  cv.innerHTML = '<summary>View my CV</summary><div class="cv-content"></div>';
-  cv.addEventListener('toggle', () => {
+  const opener = document.createElement('button');
+  opener.type = 'button';
+  opener.className = 'cv-open';
+  opener.textContent = 'View my CV';
+  opener.setAttribute('aria-haspopup', 'dialog');
+
+  const cv = document.createElement('dialog');
+  cv.className = 'cv-dialog';
+  cv.setAttribute('aria-label', 'Vittorio Lambiase CV');
+  cv.innerHTML = '<div class="cv-toolbar"><a class="action">Download PDF</a><button type="button" class="cv-close" autofocus>Close</button></div><div class="cv-content"></div>';
+  const pdf = new URL('../../assets/Vittorio_Lambiase_CV.pdf', import.meta.url);
+  const download = cv.querySelector('a');
+  download.href = pdf.href;
+  download.download = 'Vittorio_Lambiase_CV.pdf';
+
+  cv.querySelector('button').addEventListener('click', () => cv.close());
+  cv.addEventListener('close', () => opener.focus({ preventScroll: true }));
+  opener.addEventListener('click', () => {
     const content = cv.querySelector('.cv-content');
-    if (!cv.open || content.childElementCount) return;
-
-    const pdf = new URL('../../assets/Vittorio_Lambiase_CV.pdf', import.meta.url);
-    const download = document.createElement('a');
-    download.className = 'action';
-    download.href = pdf.href;
-    download.download = 'Vittorio_Lambiase_CV.pdf';
-    download.textContent = 'Download PDF';
-
-    const inlinePdf = navigator.pdfViewerEnabled && !window.matchMedia('(max-width: 650px)').matches;
-    const preview = document.createElement(inlinePdf ? 'iframe' : 'img');
-    if (inlinePdf) {
-      preview.title = 'Vittorio Lambiase CV';
-      preview.src = pdf.href;
-    } else {
-      preview.alt = 'Preview of Vittorio Lambiase’s CV. Download the PDF for selectable text.';
-      preview.width = 1275;
-      preview.height = 1650;
-      preview.src = new URL('../../assets/vittorio-lambiase-cv-preview.webp', import.meta.url).href;
+    if (!content.childElementCount) {
+      const inlinePdf = navigator.pdfViewerEnabled && !window.matchMedia('(max-width: 650px)').matches;
+      const preview = document.createElement(inlinePdf ? 'iframe' : 'img');
+      if (inlinePdf) {
+        preview.title = 'Vittorio Lambiase CV';
+        preview.src = pdf.href;
+      } else {
+        preview.alt = 'Preview of Vittorio Lambiase’s CV. Download the PDF for selectable text.';
+        preview.width = 1275;
+        preview.height = 1650;
+        preview.src = new URL('../../assets/vittorio-lambiase-cv-preview.webp', import.meta.url).href;
+      }
+      content.append(preview);
     }
-
-    content.append(download, preview);
+    cv.showModal();
   });
-  about.append(cv);
+  about.append(opener, cv);
   work.after(about);
 }
 
