@@ -28,6 +28,8 @@ h3 { font-size: clamp(1.55rem, 3vw, 2.5rem); }
 .card:first-child img { object-fit: contain; background: var(--background); }
 .card-content { padding: clamp(1.25rem, 3vw, 2.25rem); }
 .action { color: var(--accent); font-weight: 650; text-underline-offset: .25em; }
+.card-summary, .card-engine { margin: .75rem 0 0; color: var(--muted); }
+.card-summary strong, .card-engine strong { color: var(--foreground); margin-inline-end: .35em; }
 .card .action { display: block; margin-top: 1rem; }
 .case-study { display: grid; gap: clamp(1.4rem, 4vw, 2.75rem); padding-top: 2rem; text-align: center; }
 .case-study > .action { justify-self: center; }

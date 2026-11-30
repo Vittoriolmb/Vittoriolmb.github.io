@@ -35,7 +35,9 @@
     "designDocument": {
       "label": "Level Design Document",
       "url": "https://drive.google.com/file/d/1Xf-hPykJadHQIFkzgtUJ9mIVwRoBRclw/view?usp=sharing"
-    }
+    },
+    "summaryRole": "Designed and iterated on a tactical boss arena for a turn-based isometric RPG. Focused on line-of-sight management, environmental interaction and encounter flow, creating a level that enhances pre-existing gameplay systems through layout and terrain design.",
+    "engine": "Unity 6"
   },
   {
     "slug": "le-fantome-decleau",
@@ -81,7 +83,9 @@
     "designDocument": {
       "label": "Game Design Document",
       "url": "https://docs.google.com/document/d/18FYQSDD1cOrlVTLIpbjQWpidl8nvTaaL_H3noeFV1RQ/edit?usp=sharing"
-    }
+    },
+    "summaryRole": "Carefully crafted the core loop and gameplay mechanics of light and dark, creating levels and puzzles design that supported those two core ideas. I also worked closely with the Narrative Designer to create an engaging environmental storytelling.",
+    "engine": "Unity 6"
   },
   {
     "slug": "innsaga",
@@ -129,7 +133,9 @@
     "designDocument": {
       "label": "Game Design Document",
       "url": "https://docs.google.com/document/d/10r36oHcMl06duLODjSvHy8dTgDpUIPHXx4zdLp3HYXY/edit?usp=sharing"
-    }
+    },
+    "summaryRole": "Creating most of the ingame mechanics, used flowcharts and spreadsheets to better improve team understanding of those mechanics, balancing and iterating upon already enstablished systems to better improve the gameplay experience.",
+    "engine": "Unreal Engine 5"
   },
   {
     "slug": "chrysalis",
@@ -164,7 +170,9 @@
         "label": "Chrysalis ITCH.IO",
         "url": "https://mystic-flood-studio.itch.io/chrysalis"
       }
-    ]
+    ],
+    "summaryRole": "Designed and implemented core gameplay mechanics, including the spirit form, contributing to a level design that required players to approach spaces from two different perspectives. Iterated on the experience through playtesting to improve clarity, pacing, and player engagement.",
+    "engine": "Unity 5"
   },
   {
     "slug": "the-secret-weapon",
@@ -195,6 +203,8 @@
         "label": "The Secret Weapon: STEAM",
         "url": "https://store.steampowered.com/app/2818390/The_Secret_Weapon/"
       }
-    ]
+    ],
+    "summaryRole": "Designed and balanced the core card mechanics and round structure for a multiplayer party game developed during a one-week game jam. Focused on creating a clear and replayable gameplay loop under tight time constraints, iterating quickly based on team feedback.",
+    "engine": "Unity 5"
   }
 ]

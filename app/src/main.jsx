@@ -37,8 +37,9 @@ function Home() {
           <Link to={`/portfolio/${project.slug}`}>
             <img src={asset(project.cover)} alt="" />
             <div className="card-content">
-              <p className="role">{project.role}</p>
               <h3>{project.title}</h3>
+              <p className="card-summary"><strong>My role</strong> {project.summaryRole}</p>
+              <p className="card-engine"><strong>Engine</strong> {project.engine}</p>
               <span className="action">View project <span aria-hidden="true">→</span></span>
             </div>
           </Link>
